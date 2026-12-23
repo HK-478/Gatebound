@@ -14,7 +14,10 @@ find_package(Qt6 COMPONENTS
         Widgets
         REQUIRED)
 
-add_executable(Gatebound src/main.cpp)
+add_executable(Gatebound src/main.cpp
+        src/ui/mainwindow.cpp
+        src/ui/mainwindow.h
+        src/ui/mainwindow.ui)
 target_link_libraries(Gatebound
         Qt::Core
         Qt::Gui
