@@ -10,14 +10,14 @@ Ship::Ship()
     setHull(0);
     setShield(0);
     setEnergy(0);
+    setEvasion(0);
 }
 
-Ship::Ship(std::string name, int hull, int shield, int energy)
+Ship::Ship(std::string name, int hull, int evasion)
 {
     setName(name);
     setHull(hull);
-    setShield(shield);
-    setEnergy(energy);
+    setEvasion(evasion);
 }
 
 void Ship::takeDamage(int damage)

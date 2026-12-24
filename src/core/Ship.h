@@ -15,10 +15,11 @@ class Ship
         int hull;
         int shield = 0;
         int energy = 3;
+        int evasion;
 
     public:
         Ship();
-        Ship(std::string name, int hull);
+        Ship(std::string name, int hull, int evasion);
 
         virtual ~Ship();
 
@@ -26,11 +27,13 @@ class Ship
         void setHull(int value) {this->hull = value;};
         void setShield(int value) {this->shield = value;};
         void setEnergy(int value) {this->energy = value;};
+        void setEvasion(int value) {this->evasion = value;};
 
         std::string getName() const { return name;};
         int getHull() const { return hull;};
         int getShield() const { return shield;};
         int getEnergy() const { return energy;};
+        int getEvasion() const { return evasion;};
 
         void takeDamage(int damage);
 

@@ -19,7 +19,13 @@ add_executable(Gatebound src/main.cpp
         src/ui/mainwindow.h
         src/ui/mainwindow.ui
         src/core/Ship.cpp
-        src/core/Ship.h)
+        src/core/Ship.h
+        src/core/Katana.cpp
+        src/core/Katana.h
+        src/core/Syn.cpp
+        src/core/Syn.h
+        src/core/Asgard.cpp
+        src/core/Asgard.h)
 target_link_libraries(Gatebound
         Qt::Core
         Qt::Gui
