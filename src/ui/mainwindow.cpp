@@ -12,6 +12,22 @@ MainWindow::MainWindow(QWidget* parent) :
     QMainWindow(parent), ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+
+    ui->lblMain->setText("Ship names & assets used with permission of Egosoft");
+    ui->btnStart->setText("Start");
+    ui->btnScore->setText("Score");
+    ui->btnExit->setText("Exit");
+
+    connect(ui->btnStart, &QPushButton::clicked, this, [this]
+    {
+        this->hide();
+
+    });
+    connect(ui->btnScore, &QPushButton::clicked, this, [this]
+    {
+        this->hide();
+    });
+    connect(ui->btnExit, &QPushButton::clicked, this, &MainWindow::close);
 }
 
 MainWindow::~MainWindow()
