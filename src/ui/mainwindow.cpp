@@ -6,6 +6,7 @@
 
 #include "mainwindow.h"
 #include "ui_MainWindow.h"
+#include "shipselectwidget.h"
 
 
 MainWindow::MainWindow(QWidget* parent) :
@@ -20,6 +21,9 @@ MainWindow::MainWindow(QWidget* parent) :
 
     connect(ui->btnStart, &QPushButton::clicked, this, [this]
     {
+        ShipSelectWidget shipSelectWidget;
+        shipSelectWidget.resize(1280, 720);
+        shipSelectWidget.show();
         this->hide();
 
     });

@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1254</width>
-    <height>844</height>
+    <width>1299</width>
+    <height>720</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -17,10 +17,10 @@
    <widget class="QPushButton" name="btnStart">
     <property name="geometry">
      <rect>
-      <x>560</x>
+      <x>600</x>
       <y>230</y>
-      <width>81</width>
-      <height>26</height>
+      <width>80</width>
+      <height>30</height>
      </rect>
     </property>
     <property name="text">
@@ -30,10 +30,10 @@
    <widget class="QPushButton" name="btnScore">
     <property name="geometry">
      <rect>
-      <x>560</x>
+      <x>600</x>
       <y>300</y>
-      <width>81</width>
-      <height>26</height>
+      <width>80</width>
+      <height>30</height>
      </rect>
     </property>
     <property name="text">
@@ -43,10 +43,10 @@
    <widget class="QPushButton" name="btnExit">
     <property name="geometry">
      <rect>
-      <x>560</x>
-      <y>380</y>
-      <width>81</width>
-      <height>26</height>
+      <x>600</x>
+      <y>370</y>
+      <width>80</width>
+      <height>30</height>
      </rect>
     </property>
     <property name="text">
@@ -56,9 +56,9 @@
    <widget class="QLabel" name="lblMain">
     <property name="geometry">
      <rect>
-      <x>850</x>
-      <y>740</y>
-      <width>49</width>
+      <x>840</x>
+      <y>630</y>
+      <width>441</width>
       <height>16</height>
      </rect>
     </property>

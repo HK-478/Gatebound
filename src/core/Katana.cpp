@@ -3,3 +3,15 @@
 //
 
 #include "Katana.h"
+#include "Ship.h"
+#include <string>
+
+Katana::Katana() : Ship()
+{
+    setPoinDefence(10);
+}
+
+Katana::Katana(std::string name, int hull, int evasion) : Ship(name, hull, evasion)
+{
+    setPoinDefence(10);
+}

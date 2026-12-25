@@ -25,7 +25,10 @@ add_executable(Gatebound src/main.cpp
         src/core/Syn.cpp
         src/core/Syn.h
         src/core/Asgard.cpp
-        src/core/Asgard.h)
+        src/core/Asgard.h
+        src/ui/shipselectwidget.cpp
+        src/ui/shipselectwidget.h
+        src/ui/shipselectwidget.ui)
 target_link_libraries(Gatebound
         Qt::Core
         Qt::Gui

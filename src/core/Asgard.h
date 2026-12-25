@@ -17,6 +17,10 @@ class Asgard : public Ship
         Asgard();
         Asgard(std::string name, int hull, int evasion);
 
+        void setShieldBoost(int value) {this->schieldBoost = value;};
+
+        int getShieldBoost() const {return this->schieldBoost;};
+
         void showShip() override;
         void onTurnStart() override;
         std::string getSpritePath() const override;
