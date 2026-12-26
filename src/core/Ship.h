@@ -1,9 +1,45 @@
 //
+// Created by Sharo on 24.12.2026.
 //
 
 #ifndef GATEBOUND_SHIP_H
 #define GATEBOUND_SHIP_H
 
+#include <string>
+
+
+class Ship
+{
+    private:
+        std::string name;
+        int hull;
+        int shield = 0;
+        int energy = 3;
+        int evasion;
+
+    public:
+        Ship();
+        Ship(std::string name, int hull, int evasion);
+
+        virtual ~Ship() = default;
+
+        void setName(std::string value) {this->name = value;};
+        void setHull(int value) {this->hull = value;};
+        void setShield(int value) {this->shield = value;};
+        void setEnergy(int value) {this->energy = value;};
+        void setEvasion(int value) {this->evasion = value;};
+
+        std::string getName() const { return name;};
+        int getHull() const { return hull;};
+        int getShield() const { return shield;};
+        int getEnergy() const { return energy;};
+        int getEvasion() const { return evasion;};
+
+        void takeDamage(int damage);
+
+        virtual void showShip() = 0;
+        virtual void onTurnStart() = 0;
+        virtual std::string getSpritePath() const = 0;
 
 };
 

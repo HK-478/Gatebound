@@ -25,6 +25,9 @@ public:
     explicit ShipSelectWidget(QWidget* parent = nullptr);
     ~ShipSelectWidget() override;
 
+signals:
+    void backClicked();
+
 private:
     Ui::ShipSelectWidget* ui;
 };

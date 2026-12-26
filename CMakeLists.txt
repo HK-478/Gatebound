@@ -17,7 +17,21 @@ find_package(Qt6 COMPONENTS
 add_executable(Gatebound src/main.cpp
         src/ui/mainwindow.cpp
         src/ui/mainwindow.h
-        src/ui/mainwindow.ui)
+        src/ui/mainwindow.ui
+        src/core/Ship.cpp
+        src/core/Ship.h
+        src/core/Katana.cpp
+        src/core/Katana.h
+        src/core/Syn.cpp
+        src/core/Syn.h
+        src/core/Asgard.cpp
+        src/core/Asgard.h
+        src/ui/scoreboardwidget.cpp
+        src/ui/scoreboardwidget.h
+        src/ui/scoreboardwidget.ui
+        src/ui/shipselectwidget.cpp
+        src/ui/shipselectwidget.h
+        src/ui/shipselectwidget.ui)
 target_link_libraries(Gatebound
         Qt::Core
         Qt::Gui

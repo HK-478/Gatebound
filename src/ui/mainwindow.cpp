@@ -7,6 +7,7 @@
 #include "mainwindow.h"
 #include "ui_MainWindow.h"
 #include "shipselectwidget.h"
+#include "scoreboardwidget.h"
 
 
 MainWindow::MainWindow(QWidget* parent) :
@@ -20,19 +21,29 @@ MainWindow::MainWindow(QWidget* parent) :
     ui->btnExit->setText("Exit");
 
     auto* shipSelect = new ShipSelectWidget;
+    auto* scoreBoard = new ScoreBoardWidget;
     ui->stackedWidget->addWidget(shipSelect);
+    ui->stackedWidget->addWidget(scoreBoard);
 
     connect(ui->btnStart, &QPushButton::clicked, this, [this, shipSelect]
     {
         ui->stackedWidget->setCurrentWidget(shipSelect);
     });
 
-    connect(ui->btnScore, &QPushButton::clicked, this, [this]
+    connect(ui->btnScore, &QPushButton::clicked, this, [this, scoreBoard]
     {
-        this->hide();
+        ui->stackedWidget->setCurrentWidget(scoreBoard);
     });
 
     connect(ui->btnExit, &QPushButton::clicked, this, &MainWindow::close);
+
+    connect(scoreBoard, &ScoreBoardWidget::backClicked, this, [this] {
+        ui->stackedWidget->setCurrentIndex(0);
+    });
+
+    connect(shipSelect, &ShipSelectWidget::backClicked, this, [this] {
+        ui->stackedWidget->setCurrentIndex(0);
+    });
 }
 
 MainWindow::~MainWindow()
