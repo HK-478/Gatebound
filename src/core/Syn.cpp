@@ -15,3 +15,18 @@ Syn::Syn(std::string name, int hull, int evasion) : Ship(name, hull,  evasion)
 {
     setGatlingBarage(10);
 }
+
+void Syn::showShip()
+{
+
+}
+
+void Syn::onTurnStart()
+{
+
+}
+
+std::string Syn::getSpritePath() const
+{
+    return "syn.png";
+}

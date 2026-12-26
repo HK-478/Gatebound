@@ -15,3 +15,19 @@ Katana::Katana(std::string name, int hull, int evasion) : Ship(name, hull, evasi
 {
     setPoinDefence(10);
 }
+
+void Katana::showShip()
+{
+
+
+}
+
+void Katana::onTurnStart()
+{
+
+}
+
+std::string Katana::getSpritePath() const
+{
+    return "katana.png";
+}

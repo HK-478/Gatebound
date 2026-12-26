@@ -21,7 +21,7 @@ class Ship
         Ship();
         Ship(std::string name, int hull, int evasion);
 
-        virtual ~Ship();
+        virtual ~Ship() = default;
 
         void setName(std::string value) {this->name = value;};
         void setHull(int value) {this->hull = value;};
@@ -37,8 +37,8 @@ class Ship
 
         void takeDamage(int damage);
 
-        virtual void showShip();
-        virtual void onTurnStart();
+        virtual void showShip() = 0;
+        virtual void onTurnStart() = 0;
         virtual std::string getSpritePath() const = 0;
 
 };
