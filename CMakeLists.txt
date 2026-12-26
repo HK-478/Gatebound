@@ -17,10 +17,7 @@ find_package(Qt6 COMPONENTS
 add_executable(Gatebound src/main.cpp
         src/ui/mainwindow.cpp
         src/ui/mainwindow.h
-        src/ui/mainwindow.ui
-        src/core/Ship.cpp
-        src/core/Ship.h
-        src/core/Ship.h)
+        src/ui/mainwindow.ui)
 target_link_libraries(Gatebound
         Qt::Core
         Qt::Gui

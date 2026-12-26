@@ -6,6 +6,7 @@
 #define GATEBOUND_MAINWINDOW_H
 
 #include <QMainWindow>
+#include <QStackedWidget>
 
 
 QT_BEGIN_NAMESPACE
