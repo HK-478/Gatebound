@@ -15,7 +15,6 @@ class Katana : public Ship
 
     public:
         Katana();
-        Katana(std::string name, int hull, int evasion);
 
         void setPoinDefence(int value) {this->poinDefence = value;};
 

@@ -15,7 +15,6 @@ class Asgard : public Ship
 
     public:
         Asgard();
-        Asgard(std::string name, int hull, int evasion);
 
         void setShieldBoost(int value) {this->schieldBoost = value;};
 

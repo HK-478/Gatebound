@@ -6,12 +6,7 @@
 #include "Ship.h"
 #include <string>
 
-Syn::Syn() : Ship()
-{
-    setGatlingBarage(10);
-}
-
-Syn::Syn(std::string name, int hull, int evasion) : Ship(name, hull,  evasion)
+Syn::Syn() : Ship("Syn", 100, 10)
 {
     setGatlingBarage(10);
 }

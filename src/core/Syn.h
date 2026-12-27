@@ -16,7 +16,6 @@ class Syn : public Ship
 
     public:
         Syn();
-        Syn(std::string name, int hull, int evasion);
 
         void setGatlingBarage(int value) {this->gatlingBarage = value;};
 

@@ -18,6 +18,7 @@ Ship::Ship(std::string name, int hull, int evasion)
 {
     setName(name);
     setHull(hull);
+    setMaxHull(hull);
     setEvasion(evasion);
 }
 

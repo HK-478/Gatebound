@@ -13,6 +13,7 @@ class Ship
     private:
         std::string name;
         int hull;
+        int maxHull;
         int shield = 0;
         int energy = 3;
         int evasion;
@@ -25,12 +26,14 @@ class Ship
 
         void setName(std::string value) {this->name = value;};
         void setHull(int value) {this->hull = value;};
+        void setMaxHull(int value) {this->maxHull = value;};
         void setShield(int value) {this->shield = value;};
         void setEnergy(int value) {this->energy = value;};
         void setEvasion(int value) {this->evasion = value;};
 
         std::string getName() const { return name;};
         int getHull() const { return hull;};
+        int getMaxHull() const { return maxHull;};
         int getShield() const { return shield;};
         int getEnergy() const { return energy;};
         int getEvasion() const { return evasion;};
