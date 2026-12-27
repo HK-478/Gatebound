@@ -1,0 +1,37 @@
+id,ship_set,name,type,weapon_class,energy_cost,damage,hits,shield,evasion,hull_repair,energy_gain,draw_cards,special_effect,special_value,sprite,description
+KAT_01,Katana,Pulse Laser Burst,Attack,Laser,1,6,1,0,0,0,0,0,NONE,0,weapon_pulse_laser.png,Fire Terran pulse lasers for 6 damage.
+KAT_02,Katana,Twin Proton Volley,Attack,Laser,2,6,2,0,0,0,0,0,NONE,0,proj_laser.png,Fire twin linked pulse bursts dealing 6 damage twice.
+KAT_03,Katana,CIWS Flak Screen,Defense,PointDefense,1,0,0,5,5,0,0,0,INTERCEPT_MISSILE,1,weapon_point_defense.png,Gain 5 Shield and 5 Evasion. Intercepts 1 incoming missile.
+KAT_04,Katana,Point Defense Overdrive,Special,PointDefense,2,4,2,6,0,0,0,0,POINT_DEFENSE,10,weapon_point_defense.png,Deal 4 damage twice and gain 6 Shield. Boosts Point Defense by 10.
+KAT_05,Katana,Evasive Thruster Roll,Defense,None,1,0,0,0,12,0,0,1,NONE,0,ui_icon_evasion.png,Gain 12 Evasion this turn and draw 1 card.
+KAT_06,Katana,Interceptor Missile,Attack,Missile,1,9,1,0,0,0,0,0,LOCK_ON,2,missile_light.png,Launch a fast interceptor missile for 9 damage and apply 2 Lock-On.
+KAT_07,Katana,Strafe and Lock,Attack,Laser,1,5,1,0,6,0,0,0,NONE,0,proj_laser.png,Deal 5 damage while executing a high-speed strafe for 6 Evasion.
+KAT_08,Katana,Afterburner Surge,Utility,None,0,0,0,0,5,0,1,1,NONE,0,ui_icon_energy.png,Gain 1 Energy and 5 Evasion then draw 1 card.
+KAT_09,Katana,Precision Hull Strike,Attack,Laser,2,10,1,0,0,0,0,0,PIERCE_SHIELD,100,weapon_pulse_laser.png,Target weak armor seams for 10 damage ignoring enemy Shields.
+KAT_10,Katana,Solset Micro-Shield,Defense,None,1,0,0,8,0,0,0,0,NONE,0,ui_icon_shield.png,Channel compact Terran capacitors to gain 8 Shield.
+SYN_01,Syn,Bolt Repeater Salvo,Attack,Gatling,1,3,3,0,0,0,0,0,NONE,0,weapon_gatling.png,Unleash a rapid rotary burst dealing 3 damage 3 times.
+SYN_02,Syn,ATF Gatling Barrage,Special,Gatling,2,3,4,0,0,0,0,0,GATLING_STACK,2,proj_gatling.png,Deal 3 damage 4 times. Increases Gatling Barrage bonus by 2 this combat.
+SYN_03,Syn,Triple Main Battery,Attack,Gatling,3,8,3,0,0,0,0,0,NONE,0,weapon_gatling.png,Fire all three fixed forward destroyer guns for 8 damage 3 times.
+SYN_04,Syn,Heavy Torpedo Launch,Attack,Missile,2,16,1,0,0,0,0,0,PIERCE_SHIELD,50,missile_torpedo.png,Launch an anti-capital torpedo for 16 damage with 50 percent Shield pierce.
+SYN_05,Syn,Swarm Missile Pod,Attack,Missile,2,4,4,0,0,0,0,0,NONE,0,missile_swarm.png,Fire a staggered salvo of 4 micro-missiles dealing 4 damage each.
+SYN_06,Syn,Ammo Feed Overclock,Utility,Gatling,1,0,0,0,0,0,1,2,GATLING_STACK,1,weapon_gatling.png,Gain 1 Energy and draw 2 cards. Adds 1 Gatling Barrage stack.
+SYN_07,Syn,Flank Turret Crossfire,Attack,Gatling,1,4,2,4,0,0,0,0,NONE,0,proj_gatling.png,Engage flank turret sponsons for 4 damage twice and gain 4 Shield.
+SYN_08,Syn,Reactive Armor Plates,Defense,None,1,0,0,10,0,0,0,0,NONE,0,ui_icon_shield.png,Reinforce destroyer hull deflectors to gain 10 Shield.
+SYN_09,Syn,Target Lock Telemetry,Utility,Missile,0,0,0,0,0,0,0,1,LOCK_ON,4,weapon_missile_launcher.png,Draw 1 card and paint enemy target with 4 Lock-On for extra missile damage.
+SYN_10,Syn,Emergency Field Weld,Defense,None,2,0,0,6,0,8,0,0,NONE,0,ui_icon_hull.png,Repair 8 Hull integrity and generate 6 emergency Shield.
+ASG_01,Asgard,ATF XL Fusion Beam,Special,Beam,3,28,1,0,0,0,0,0,OVERLOAD_BEAM,1,weapon_beam_cannon.png,Fire the spinal XL Fusion Beam for a devastating 28 damage.
+ASG_02,Asgard,Aether Lance Pulse,Attack,Beam,2,14,1,0,0,0,0,0,SHIELD_DAMAGE_BONUS,50,proj_beam.png,Deal 14 beam damage plus bonus damage equal to 50 percent of current Shield.
+ASG_03,Asgard,Terran Bastion Shield,Defense,None,2,0,0,18,0,0,0,0,NONE,0,ui_icon_shield.png,Engage capital-grade shield emitters to gain 18 Shield.
+ASG_04,Asgard,Shield Capacitor Boost,Special,None,1,0,0,10,0,0,0,0,SHIELD_BOOST,10,ui_icon_shield.png,Gain 10 Shield and trigger Asgard Shield Boost for 10 extra capacity.
+ASG_05,Asgard,Dreadnought Broadside,Attack,Laser,2,7,2,6,0,0,0,0,NONE,0,weapon_pulse_laser.png,Fire heavy turret batteries for 7 damage twice and gain 6 Shield.
+ASG_06,Asgard,Fusion Reactor Surge,Utility,None,0,0,0,0,0,0,2,0,NONE,0,ui_icon_energy.png,Divert capital fusion reactor power to gain 2 Energy this turn.
+ASG_07,Asgard,Fortress Torpedo Volley,Attack,Missile,2,10,2,0,0,0,0,0,NONE,0,missile_torpedo.png,Launch twin heavy battleship torpedoes dealing 10 damage twice.
+ASG_08,Asgard,Shield Harmonics,Utility,None,1,0,0,8,0,0,0,2,NONE,0,ui_icon_deck.png,Stabilize dreadnought deflectors for 8 Shield and draw 2 cards.
+ASG_09,Asgard,Ablative Dreadnought Hull,Defense,None,2,0,0,12,0,6,0,0,NONE,0,ui_icon_hull.png,Gain 12 Shield and repair 6 Hull with Terran nanite armor plating.
+ASG_10,Asgard,Focused Beam Calibration,Attack,Beam,1,8,1,5,0,0,0,0,NONE,0,proj_beam.png,Fire a calibrated spinal pulse for 8 damage and gain 5 Shield.
+UNI_01,Universal,Standard Laser Shot,Attack,Laser,1,6,1,0,0,0,0,0,NONE,0,weapon_pulse_laser.png,Fire standard Terran laser cannon for 6 damage.
+UNI_02,Universal,Basic Shield Matrix,Defense,None,1,0,0,6,0,0,0,0,NONE,0,ui_icon_shield.png,Activate standard deflector grid to gain 6 Shield.
+UNI_03,Universal,Standard Missile,Attack,Missile,1,8,1,0,0,0,0,0,NONE,0,missile_light.png,Launch a standard Terran warhead dealing 8 damage.
+UNI_04,Universal,Auxiliary Thrusters,Defense,None,1,0,0,0,8,0,0,0,NONE,0,ui_icon_evasion.png,Fire maneuvering thrusters to gain 8 Evasion this turn.
+UNI_05,Universal,Tactical Scan,Utility,None,0,0,0,0,0,0,0,2,NONE,0,ui_icon_deck.png,Scan enemy subsystem signatures and draw 2 cards.
+UNI_06,Universal,Hull Nanite Patch,Utility,None,1,0,0,0,0,6,0,0,NONE,0,ui_icon_hull.png,Deploy emergency repair drones to restore 6 Hull integrity.

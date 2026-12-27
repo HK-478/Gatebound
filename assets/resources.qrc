@@ -1,0 +1,49 @@
+<RCC>
+    <qresource prefix="/backgrounds">
+        <file alias="bg_main_menu.png">backgrounds/bg_main_menu.png</file>
+        <file alias="bg_ship_select.png">backgrounds/bg_ship_select.png</file>
+        <file alias="bg_combat.png">backgrounds/bg_combat.png</file>
+        <file alias="bg_scoreboard.png">backgrounds/bg_scoreboard.png</file>
+    </qresource>
+    <qresource prefix="/ships">
+        <file alias="katana.png">sprites/ships/katana.png</file>
+        <file alias="syn.png">sprites/ships/syn.png</file>
+        <file alias="asgard.png">sprites/ships/asgard.png</file>
+    </qresource>
+    <qresource prefix="/weapons">
+        <file alias="weapon_pulse_laser.png">sprites/weapons/weapon_pulse_laser.png</file>
+        <file alias="weapon_gatling.png">sprites/weapons/weapon_gatling.png</file>
+        <file alias="weapon_point_defense.png">sprites/weapons/weapon_point_defense.png</file>
+        <file alias="weapon_beam_cannon.png">sprites/weapons/weapon_beam_cannon.png</file>
+        <file alias="weapon_missile_launcher.png">sprites/weapons/weapon_missile_launcher.png</file>
+        <file alias="missile_light.png">sprites/weapons/missile_light.png</file>
+        <file alias="missile_torpedo.png">sprites/weapons/missile_torpedo.png</file>
+        <file alias="missile_swarm.png">sprites/weapons/missile_swarm.png</file>
+        <file alias="proj_laser.png">sprites/weapons/proj_laser.png</file>
+        <file alias="proj_gatling.png">sprites/weapons/proj_gatling.png</file>
+        <file alias="proj_beam.png">sprites/weapons/proj_beam.png</file>
+    </qresource>
+    <qresource prefix="/ui">
+        <file alias="ui_logo_gatebound.png">ui/ui_logo_gatebound.png</file>
+        <file alias="ui_panel_frame.png">ui/ui_panel_frame.png</file>
+        <file alias="ui_btn_normal.png">ui/ui_btn_normal.png</file>
+        <file alias="ui_btn_hover.png">ui/ui_btn_hover.png</file>
+        <file alias="ui_btn_pressed.png">ui/ui_btn_pressed.png</file>
+        <file alias="ui_card_attack.png">ui/ui_card_attack.png</file>
+        <file alias="ui_card_defense.png">ui/ui_card_defense.png</file>
+        <file alias="ui_card_utility.png">ui/ui_card_utility.png</file>
+        <file alias="ui_card_special.png">ui/ui_card_special.png</file>
+        <file alias="ui_bar_frame.png">ui/ui_bar_frame.png</file>
+        <file alias="ui_bar_hull_fill.png">ui/ui_bar_hull_fill.png</file>
+        <file alias="ui_bar_shield_fill.png">ui/ui_bar_shield_fill.png</file>
+        <file alias="ui_icon_hull.png">ui/ui_icon_hull.png</file>
+        <file alias="ui_icon_shield.png">ui/ui_icon_shield.png</file>
+        <file alias="ui_icon_energy.png">ui/ui_icon_energy.png</file>
+        <file alias="ui_icon_evasion.png">ui/ui_icon_evasion.png</file>
+        <file alias="ui_icon_missile.png">ui/ui_icon_missile.png</file>
+        <file alias="ui_icon_deck.png">ui/ui_icon_deck.png</file>
+    </qresource>
+    <qresource prefix="/data">
+        <file alias="cards.csv">data/cards.csv</file>
+    </qresource>
+</RCC>

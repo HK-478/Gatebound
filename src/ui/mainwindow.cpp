@@ -5,7 +5,7 @@
 // You may need to build the project (run Qt uic code generator) to get "ui_MainWindow.h" resolved
 
 #include "mainwindow.h"
-#include "ui_MainWindow.h"
+#include "ui_mainwindow.h"
 #include "shipselectwidget.h"
 #include "scoreboardwidget.h"
 
@@ -15,7 +15,13 @@ MainWindow::MainWindow(QWidget* parent) :
 {
     ui->setupUi(this);
 
+    ui->mainMenuPage->setAttribute(Qt::WA_StyledBackground, true);
+    ui->mainMenuPage->setStyleSheet(
+        "#mainMenuPage { border-image: url(:/backgrounds/bg_main_menu.png) 0 0 0 0 stretch stretch; }"
+    );
+
     ui->lblMain->setText("Ship names & assets used with permission of Egosoft");
+    ui->lblMain->setStyleSheet("color: #c8d8e8; background: transparent;");
     ui->btnStart->setText("Start");
     ui->btnScore->setText("Score");
     ui->btnExit->setText("Exit");

@@ -8,13 +8,18 @@
 
 #include <QPushButton>
 
-#include "ui_ShipSelectWidget.h"
+#include "ui_shipselectwidget.h"
 
 
 ShipSelectWidget::ShipSelectWidget(QWidget* parent) :
     QWidget(parent), ui(new Ui::ShipSelectWidget)
 {
     ui->setupUi(this);
+
+    setAttribute(Qt::WA_StyledBackground, true);
+    setStyleSheet(
+        "#ShipSelectWidget { border-image: url(:/backgrounds/bg_ship_select.png) 0 0 0 0 stretch stretch; }"
+    );
 
     ui->pbtnBack->setText(tr("Back"));
 
