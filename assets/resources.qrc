@@ -9,6 +9,9 @@
         <file alias="katana.png">sprites/ships/katana.png</file>
         <file alias="syn.png">sprites/ships/syn.png</file>
         <file alias="asgard.png">sprites/ships/asgard.png</file>
+        <file alias="xenon_p.png">sprites/ships/xenon_p.png</file>
+        <file alias="xenon_k.png">sprites/ships/xenon_k.png</file>
+        <file alias="xenon_i.png">sprites/ships/xenon_i.png</file>
     </qresource>
     <qresource prefix="/weapons">
         <file alias="weapon_pulse_laser.png">sprites/weapons/weapon_pulse_laser.png</file>

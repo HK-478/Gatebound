@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 4.4)
+cmake_minimum_required(VERSION 4.2.3)
 project(Gatebound)
 
 set(CMAKE_CXX_STANDARD 20)
@@ -14,28 +14,67 @@ find_package(Qt6 COMPONENTS
         Widgets
         REQUIRED)
 
-add_executable(Gatebound src/main.cpp
+add_executable(Gatebound
+        src/main.cpp
+
+        # Core - Battle
+        src/core/battle/BattleManager.cpp
+        src/core/battle/BattleManager.h
+
+        # Core - Cards
+        src/core/cards/Card.h
+        src/core/cards/Deck.cpp
+        src/core/cards/Deck.h
+
+        # Core - Ships (Base)
+        src/core/ships/Ship.cpp
+        src/core/ships/Ship.h
+
+        # Core - Ships (Player)
+        src/core/ships/player/Katana.cpp
+        src/core/ships/player/Katana.h
+        src/core/ships/player/Syn.cpp
+        src/core/ships/player/Syn.h
+        src/core/ships/player/Asgard.cpp
+        src/core/ships/player/Asgard.h
+
+        # Core - Ships (Enemies)
+        src/core/ships/enemies/EnemyShip.cpp
+        src/core/ships/enemies/EnemyShip.h
+        src/core/ships/enemies/XenonP.cpp
+        src/core/ships/enemies/XenonP.h
+        src/core/ships/enemies/XenonK.cpp
+        src/core/ships/enemies/XenonK.h
+        src/core/ships/enemies/XenonI.cpp
+        src/core/ships/enemies/XenonI.h
+
+        # UI - Main Window
         src/ui/mainwindow.cpp
         src/ui/mainwindow.h
         src/ui/mainwindow.ui
-        src/core/Ship.cpp
-        src/core/Ship.h
-        src/core/Katana.cpp
-        src/core/Katana.h
-        src/core/Syn.cpp
-        src/core/Syn.h
-        src/core/Asgard.cpp
-        src/core/Asgard.h
-        src/ui/scoreboardwidget.cpp
-        src/ui/scoreboardwidget.h
-        src/ui/scoreboardwidget.ui
-        src/ui/shipselectwidget.cpp
-        src/ui/shipselectwidget.h
-        src/ui/shipselectwidget.ui
+
+        # UI - Screens
+        src/ui/screens/scoreboardwidget.cpp
+        src/ui/screens/scoreboardwidget.h
+        src/ui/screens/scoreboardwidget.ui
+        src/ui/screens/shipselectwidget.cpp
+        src/ui/screens/shipselectwidget.h
+        src/ui/screens/shipselectwidget.ui
+
+        # UI - Components
+
+        # Assets
         assets/resources.qrc
-        src/core/Card.h
-        src/core/Deck.cpp
-        src/core/Deck.h)
+        src/ui/screens/battlewidget.cpp
+        src/ui/screens/battlewidget.h
+        src/ui/screens/battlewidget.ui
+        src/ui/components/cardwidget.cpp
+        src/ui/components/cardwidget.h
+        src/ui/components/cardwidget.ui
+)
+target_include_directories(Gatebound PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/src
+)
 target_link_libraries(Gatebound
         Qt::Core
         Qt::Gui

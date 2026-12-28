@@ -7,10 +7,15 @@
 
 #include <string>
 
-
+// =========================================================================
+// SHIP BASE CLASS (Abstract Base for All Player & Enemy Vessels)
+// =========================================================================
 class Ship
 {
     private:
+        // =========================================================================
+        // 1. CORE SHIP ATTRIBUTES (Identity, Integrity & Combat Stats)
+        // =========================================================================
         std::string name;
         int hull;
         int maxHull;
@@ -19,11 +24,17 @@ class Ship
         int evasion;
 
     public:
+        // =========================================================================
+        // 2. CONSTRUCTORS & DESTRUCTOR
+        // =========================================================================
         Ship();
         Ship(std::string name, int hull, int evasion);
 
         virtual ~Ship() = default;
 
+        // =========================================================================
+        // 3. SETTERS & GETTERS
+        // =========================================================================
         void setName(std::string value) {this->name = value;};
         void setHull(int value) {this->hull = value;};
         void setMaxHull(int value) {this->maxHull = value;};
@@ -38,11 +49,17 @@ class Ship
         int getEnergy() const { return energy;};
         int getEvasion() const { return evasion;};
 
+        // =========================================================================
+        // 4. COMBAT ACTIONS & STATUS HELPERS
+        // =========================================================================
         void takeDamage(int damage);
         bool isAlive() const { return hull > 0;};
         void addShield(int value) {this->shield += value;};
         void heal(int value) {this->hull += value;};
 
+        // =========================================================================
+        // 5. POLYMORPHIC SHIP INTERFACE (Implemented by Subclasses)
+        // =========================================================================
         virtual void showShip() = 0;
         virtual void onTurnStart() = 0;
         virtual std::string getSpritePath() const = 0;
