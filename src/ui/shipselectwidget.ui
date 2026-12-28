@@ -13,13 +13,13 @@
   <property name="windowTitle">
    <string>ShipSelectWidget</string>
   </property>
-  <widget class="QFrame" name="frame">
+  <widget class="QFrame" name="frameKatana">
    <property name="geometry">
     <rect>
-     <x>80</x>
-     <y>120</y>
+     <x>98</x>
+     <y>138</y>
      <width>341</width>
-     <height>511</height>
+     <height>365</height>
     </rect>
    </property>
    <property name="frameShape">
@@ -28,7 +28,7 @@
    <property name="frameShadow">
     <enum>QFrame::Shadow::Raised</enum>
    </property>
-   <widget class="QGraphicsView" name="graphicsView">
+   <widget class="QGraphicsView" name="gvKatana">
     <property name="geometry">
      <rect>
       <x>10</x>
@@ -38,24 +38,37 @@
      </rect>
     </property>
    </widget>
-   <widget class="QListView" name="listView">
+   <widget class="QListView" name="lvKatana">
     <property name="geometry">
      <rect>
       <x>10</x>
       <y>200</y>
       <width>321</width>
-      <height>301</height>
+      <height>155</height>
      </rect>
     </property>
    </widget>
   </widget>
-  <widget class="QFrame" name="frame_2">
+  <widget class="QPushButton" name="pbtnSelectKatana">
    <property name="geometry">
     <rect>
-     <x>430</x>
-     <y>120</y>
+     <x>188</x>
+     <y>512</y>
+     <width>160</width>
+     <height>48</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Select</string>
+   </property>
+  </widget>
+  <widget class="QFrame" name="frameSyn">
+   <property name="geometry">
+    <rect>
+     <x>469</x>
+     <y>138</y>
      <width>341</width>
-     <height>511</height>
+     <height>365</height>
     </rect>
    </property>
    <property name="frameShape">
@@ -64,7 +77,7 @@
    <property name="frameShadow">
     <enum>QFrame::Shadow::Raised</enum>
    </property>
-   <widget class="QGraphicsView" name="graphicsView_2">
+   <widget class="QGraphicsView" name="gvSyn">
     <property name="geometry">
      <rect>
       <x>10</x>
@@ -74,24 +87,37 @@
      </rect>
     </property>
    </widget>
-   <widget class="QListView" name="listView_2">
+   <widget class="QListView" name="lvSyn">
     <property name="geometry">
      <rect>
       <x>10</x>
       <y>200</y>
       <width>321</width>
-      <height>301</height>
+      <height>155</height>
      </rect>
     </property>
    </widget>
   </widget>
-  <widget class="QFrame" name="frame_3">
+  <widget class="QPushButton" name="pbtnSelectSyn">
    <property name="geometry">
     <rect>
-     <x>780</x>
-     <y>120</y>
+     <x>559</x>
+     <y>512</y>
+     <width>160</width>
+     <height>48</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Select</string>
+   </property>
+  </widget>
+  <widget class="QFrame" name="frameAsgard">
+   <property name="geometry">
+    <rect>
+     <x>840</x>
+     <y>138</y>
      <width>341</width>
-     <height>511</height>
+     <height>365</height>
     </rect>
    </property>
    <property name="frameShape">
@@ -100,7 +126,7 @@
    <property name="frameShadow">
     <enum>QFrame::Shadow::Raised</enum>
    </property>
-   <widget class="QGraphicsView" name="graphicsView_3">
+   <widget class="QGraphicsView" name="gvAsgard">
     <property name="geometry">
      <rect>
       <x>10</x>
@@ -110,28 +136,41 @@
      </rect>
     </property>
    </widget>
-   <widget class="QListView" name="listView_3">
+   <widget class="QListView" name="lvAsgard">
     <property name="geometry">
      <rect>
       <x>10</x>
       <y>200</y>
       <width>321</width>
-      <height>301</height>
+      <height>155</height>
      </rect>
     </property>
    </widget>
+  </widget>
+  <widget class="QPushButton" name="pbtnSelectAsgard">
+   <property name="geometry">
+    <rect>
+     <x>930</x>
+     <y>512</y>
+     <width>160</width>
+     <height>48</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Select</string>
+   </property>
   </widget>
   <widget class="QPushButton" name="pbtnBack">
    <property name="geometry">
     <rect>
-     <x>1170</x>
-     <y>660</y>
-     <width>81</width>
-     <height>26</height>
+     <x>1140</x>
+     <y>650</y>
+     <width>120</width>
+     <height>36</height>
     </rect>
    </property>
    <property name="text">
-    <string>PushButton</string>
+    <string>Back</string>
    </property>
   </widget>
  </widget>

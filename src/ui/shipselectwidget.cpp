@@ -22,6 +22,9 @@ ShipSelectWidget::ShipSelectWidget(QWidget* parent) :
     );
 
     ui->pbtnBack->setText(tr("Back"));
+    ui->pbtnSelectKatana->setText(tr("Select"));
+    ui->pbtnSelectSyn->setText(tr("Select"));
+    ui->pbtnSelectAsgard->setText(tr("Select"));
 
     connect(ui->pbtnBack, &QPushButton::clicked, this, &ShipSelectWidget::backClicked);
 }

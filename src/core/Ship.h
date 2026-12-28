@@ -39,6 +39,9 @@ class Ship
         int getEvasion() const { return evasion;};
 
         void takeDamage(int damage);
+        bool isAlive() const { return hull > 0;};
+        void addShield(int value) {this->shield += value;};
+        void heal(int value) {this->hull += value;};
 
         virtual void showShip() = 0;
         virtual void onTurnStart() = 0;

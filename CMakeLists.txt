@@ -32,7 +32,10 @@ add_executable(Gatebound src/main.cpp
         src/ui/shipselectwidget.cpp
         src/ui/shipselectwidget.h
         src/ui/shipselectwidget.ui
-        assets/resources.qrc)
+        assets/resources.qrc
+        src/core/Card.h
+        src/core/Deck.cpp
+        src/core/Deck.h)
 target_link_libraries(Gatebound
         Qt::Core
         Qt::Gui

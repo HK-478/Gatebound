@@ -30,13 +30,35 @@
     <item>
      <widget class="QStackedWidget" name="stackedWidget">
       <widget class="QWidget" name="mainMenuPage">
+       <widget class="QGraphicsView" name="gvLogo">
+        <property name="geometry">
+         <rect>
+          <x>320</x>
+          <y>40</y>
+          <width>640</width>
+          <height>160</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background: transparent; border: none;</string>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::NoFrame</enum>
+        </property>
+        <property name="verticalScrollBarPolicy">
+         <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum>
+        </property>
+        <property name="horizontalScrollBarPolicy">
+         <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum>
+        </property>
+       </widget>
        <widget class="QPushButton" name="btnStart">
         <property name="geometry">
          <rect>
           <x>560</x>
           <y>230</y>
           <width>160</width>
-          <height>42</height>
+          <height>48</height>
          </rect>
         </property>
         <property name="text">
@@ -49,7 +71,7 @@
           <x>560</x>
           <y>300</y>
           <width>160</width>
-          <height>42</height>
+          <height>48</height>
          </rect>
         </property>
         <property name="text">
@@ -62,7 +84,7 @@
           <x>560</x>
           <y>370</y>
           <width>160</width>
-          <height>42</height>
+          <height>48</height>
          </rect>
         </property>
         <property name="text">
@@ -72,9 +94,9 @@
        <widget class="QLabel" name="lblMain">
         <property name="geometry">
          <rect>
-          <x>900</x>
+          <x>980</x>
           <y>640</y>
-          <width>360</width>
+          <width>291</width>
           <height>20</height>
          </rect>
         </property>

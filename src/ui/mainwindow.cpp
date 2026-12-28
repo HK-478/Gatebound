@@ -20,6 +20,10 @@ MainWindow::MainWindow(QWidget* parent) :
         "#mainMenuPage { border-image: url(:/backgrounds/bg_main_menu.png) 0 0 0 0 stretch stretch; }"
     );
 
+    ui->gvLogo->setStyleSheet(
+        "#gvLogo { border-image: url(:/ui/ui_logo_gatebound.png) 0 0 0 0 stretch stretch; }"
+    );
+
     ui->lblMain->setText("Ship names & assets used with permission of Egosoft");
     ui->lblMain->setStyleSheet("color: #c8d8e8; background: transparent;");
     ui->btnStart->setText("Start");
