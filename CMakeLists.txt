@@ -1,12 +1,16 @@
-cmake_minimum_required(VERSION 4.2.3)
+cmake_minimum_required(VERSION 3.24)
 project(Gatebound)
 
 set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 set(CMAKE_AUTOUIC ON)
 
-set(CMAKE_PREFIX_PATH "C:/Qt/6.12.1/mingw_64")
+# Default Qt installation path for local builds (can be overridden via -DCMAKE_PREFIX_PATH=...)
+if (NOT DEFINED CMAKE_PREFIX_PATH OR CMAKE_PREFIX_PATH STREQUAL "")
+    set(CMAKE_PREFIX_PATH "C:/Qt/6.12.1/mingw_64")
+endif ()
 
 find_package(Qt6 COMPONENTS
         Core
@@ -54,27 +58,27 @@ add_executable(Gatebound
         src/ui/mainwindow.ui
 
         # UI - Screens
-        src/ui/screens/scoreboardwidget.cpp
-        src/ui/screens/scoreboardwidget.h
-        src/ui/screens/scoreboardwidget.ui
         src/ui/screens/shipselectwidget.cpp
         src/ui/screens/shipselectwidget.h
         src/ui/screens/shipselectwidget.ui
-
-        # UI - Components
-
-        # Assets
-        assets/resources.qrc
         src/ui/screens/battlewidget.cpp
         src/ui/screens/battlewidget.h
-        src/ui/screens/battlewidget.ui
+        src/ui/screens/scoreboardwidget.cpp
+        src/ui/screens/scoreboardwidget.h
+        src/ui/screens/scoreboardwidget.ui
+
+        # UI - Components
         src/ui/components/cardwidget.cpp
         src/ui/components/cardwidget.h
-        src/ui/components/cardwidget.ui
+
+        # Assets (Pixel-Art Sprites, UI & cards.csv)
+        assets/resources.qrc
 )
+
 target_include_directories(Gatebound PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
+
 target_link_libraries(Gatebound
         Qt::Core
         Qt::Gui

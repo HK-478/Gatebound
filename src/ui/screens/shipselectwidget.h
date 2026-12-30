@@ -10,6 +10,7 @@
 // Forward declarations avoid unnecessary header includes in this header file
 class QFrame;
 class QGraphicsView;
+class QLabel;
 class QListView;
 class Ship;
 
@@ -43,6 +44,9 @@ public:
     explicit ShipSelectWidget(QWidget* parent = nullptr);
     ~ShipSelectWidget() override;
 
+    // Updates the header banner with the pilot callsign entered on the Main Menu
+    void setPilotName(const QString& pilotName);
+
 signals:
     // Emitted when the user clicks "Back" to return to the Main Menu
     void backClicked();
@@ -61,6 +65,8 @@ private:
 
     // Pointer to the widgets created in Qt Designer (shipselectwidget.ui)
     Ui::ShipSelectWidget* ui;
+    QLabel* lblHeader = nullptr;
+    QLabel* lblPilotBanner = nullptr;
 };
 
 
