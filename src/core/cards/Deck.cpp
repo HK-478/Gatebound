@@ -3,19 +3,22 @@
 //
 
 #include "Deck.h"
+#include "core/config/GameConfig.h"
 
 #include <algorithm>
 #include <random>
 #include <sstream>
 
 // =========================================================================
-// 1. DECK MANAGEMENT (Clear, Shuffle, Draw, Discard & Play)
+// 1. DECK MANAGEMENT (Clear, Shuffle, Draw, Discard, Play & Reward Sampling)
 // =========================================================================
 void Deck::clear()
 {
     deck.clear();
     hand.clear();
     discard.clear();
+    exhaust.clear();
+    masterDeck.clear();
 }
 
 void Deck::shuffle(std::vector<Card>& cards)
@@ -27,6 +30,11 @@ void Deck::shuffle(std::vector<Card>& cards)
 
 Card Deck::drawCard()
 {
+    if (static_cast<int>(hand.size()) >= GameConfig::combat().maxHandSize)
+    {
+        return Card{};
+    }
+
     // If the draw pile is empty, recycle and reshuffle the discard pile automatically
     if (deck.empty())
     {
@@ -48,8 +56,13 @@ Card Deck::drawCard()
 
 void Deck::drawHand(int count)
 {
+    const int maxHand = GameConfig::combat().maxHandSize;
     for (int i = 0; i < count; ++i)
     {
+        if (static_cast<int>(hand.size()) >= maxHand)
+        {
+            break;
+        }
         if (deck.empty() && discard.empty())
         {
             break;
@@ -74,6 +87,7 @@ Card Deck::playCard(int handIndex)
         return Card{};
     }
     Card played = hand[handIndex];
+    hand.erase(hand.begin() + handIndex);
     return played;
 }
 
@@ -108,6 +122,16 @@ void Deck::resetForNewBattle()
     exhaust.clear();
 }
 
+std::vector<Card> Deck::drawRewardChoices(int count)
+{
+    std::vector<Card> pool = masterDeck;
+    shuffle(pool);
+
+    const std::size_t pickCount = std::min(pool.size(), static_cast<std::size_t>(std::max(0, count)));
+    pool.resize(pickCount);
+    return pool;
+}
+
 // =========================================================================
 // 2. CSV CARD LOADER (Pure C++ Parser for assets/data/cards.csv)
 // =========================================================================
@@ -138,7 +162,7 @@ bool Deck::loadFromCsv(const std::string& csvContent, const std::string& shipSet
             continue;
         }
 
-        // Split row into the 17 comma-separated fields
+        // Split row into comma-separated fields (17 required columns + optional exhaust flag)
         std::vector<std::string> cols;
         std::istringstream lineStream(line);
         std::string field;
@@ -180,6 +204,8 @@ bool Deck::loadFromCsv(const std::string& csvContent, const std::string& shipSet
             card.description    = cols[16];
             card.exhaust        = (cols.size() > 17 && cols[17] != "0");
 
+
+            // Separate ship starter cards (active deck) from Universal cards (post-combat reward pool)
             if (cols[1] == shipSet)
                 deck.push_back(card);
 

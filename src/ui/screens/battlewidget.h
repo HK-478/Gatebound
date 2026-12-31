@@ -8,13 +8,13 @@
 #include <QColor>
 #include <QString>
 #include <QWidget>
-#include <memory>
 #include <vector>
 
 #include "core/cards/Card.h"
 #include "core/ships/Ship.h"
 #include "core/ships/enemies/EnemyShip.h"
 
+class CardWidget;
 class QFrame;
 class QGraphicsPixmapItem;
 class QGraphicsScene;
@@ -45,10 +45,12 @@ public:
     void setPilotName(const QString& pilotName);
     void setMaxEnergy(int maxEnergy);
 
-    // Takes ownership of the selected player ship (and optional enemy ship; defaults to XenonP)
-    void startBattle(std::unique_ptr<Ship> playerShip,
-                     std::unique_ptr<EnemyShip> enemyShip = nullptr,
-                     int stationNumber = 1);
+    // Binds non-owning pointers managed by BattleManager for the active encounter
+    void bindBattle(Ship* player,
+                    EnemyShip* enemy,
+                    int sectorNumber = 1,
+                    int encounterNumber = 1,
+                    int normalEncountersPerSector = 4);
 
     // Syncs all HUD widgets (hull, shield, energy, evasion, turn, passive, enemy intent)
     void refreshHud();
@@ -66,27 +68,32 @@ public:
     void updateEnemyStatus(int lockOnStacks, const QString& extraStatus = {});
 
     // Combat arena feedback: banner text, 8-bit projectile animation & floating combat numbers
-    void showCombatMessage(const QString& message, const QColor& color = QColor("#d8ecff"));
+    void showCombatMessage(const QString& message, const QColor& color = QColor(0xd8ecff));
     void playWeaponEffect(const QString& weaponClass, bool playerToEnemy = true);
     void spawnFloatingText(const QString& text, const QColor& color, bool onEnemy = true);
 
-    // Victory / Defeat / Next Sector modal overlay rendered on top of the battle screen
-    void showBattleResult(bool victory, bool runComplete, int score, const QString& summary = {});
+    // Victory / Defeat / Next Wave / Next Sector modal overlay (+ optional 1-of-3 card rewards)
+    void showBattleResult(bool victory,
+                          bool runComplete,
+                          int score,
+                          int totalTurns,
+                          const QString& summary = {},
+                          const std::vector<Card>& rewardChoices = {});
     void hideBattleResult();
 
     // Non-owning raw pointers for inspecting active ships from outside
-    Ship* getPlayerShip() const { return playerShip.get(); }
-    EnemyShip* getEnemyShip() const { return enemyShip.get(); }
+    Ship* getPlayerShip() const { return playerShip; }
+    EnemyShip* getEnemyShip() const { return enemyShip; }
 
 signals:
     // =========================================================================
-    // 3. USER INPUT & LIFECYCLE SIGNALS (Connect BattleManager / MainWindow)
+    // 3. USER INPUT & LIFECYCLE SIGNALS (Connected by MainWindow -> BattleManager)
     // =========================================================================
     void cardPlayed(int handIndex);
     void endTurnClicked();
     void backToMenuClicked();
-    void nextSectorRequested();
-    void runFinished(bool victory, int score, int sectorReached, int turns);
+    void nextEncounterRequested(int selectedRewardIndex);
+    void runFinished();
 
 protected:
     void resizeEvent(QResizeEvent* event) override;
@@ -99,17 +106,25 @@ private:
     void setupResultOverlay();
     void updateSceneSprites();
     void clearHandLayout();
+    void clearRewardLayout();
+    void populateRewardChoices(const std::vector<Card>& rewardChoices);
+    void selectRewardCard(int choiceIndex);
+    void updateResultPrimaryButtonText();
     void updateHandPlayability();
+    void applyCardModifiers(CardWidget* cardWidget) const;
     void triggerShipHitShake(bool onEnemy);
     QString buildDefaultPlayerPassiveText() const;
+    bool isBossEncounter() const { return currentEncounter > normalEncountersInSector; }
 
     // =========================================================================
-    // 5. ACTIVE COMBAT STATE (Owned Core Objects & Counters)
+    // 5. ACTIVE COMBAT VIEW STATE (Non-Owning Core Pointers & Counters)
     // =========================================================================
-    std::unique_ptr<Ship> playerShip;
-    std::unique_ptr<EnemyShip> enemyShip;
+    Ship* playerShip = nullptr;
+    EnemyShip* enemyShip = nullptr;
     QString pilotCallsign = "Commander";
-    int currentStation = 1;
+    int currentSector = 1;
+    int currentEncounter = 1;
+    int normalEncountersInSector = 4;
     int currentTurn = 1;
     int playerMaxEnergy = 3;
     int enemyLockOnStacks = 0;
@@ -121,6 +136,9 @@ private:
     bool lastResultVictory = false;
     bool lastResultRunComplete = false;
     int lastResultScore = 0;
+    bool hasRewardChoices = false;
+    int selectedRewardIndex = -1;
+    std::vector<Card> displayedRewardChoices;
 
     // =========================================================================
     // 6. UI WIDGET POINTERS (Owned Automatically by Qt's Parent-Child Tree)
@@ -162,10 +180,14 @@ private:
     QHBoxLayout* handLayout = nullptr;
     QPushButton* btnEndTurn = nullptr;
 
-    // Modal Result Overlay (Sector Cleared / Victory / Defeat)
+    // Modal Result Overlay (Sector Cleared / Victory / Defeat / 1-of-3 Card Rewards)
     QWidget* resultOverlay = nullptr;
+    QFrame* resultDialogFrame = nullptr;
     QLabel* lblResultTitle = nullptr;
     QLabel* lblResultDetails = nullptr;
+    QWidget* rewardSection = nullptr;
+    QLabel* lblRewardPrompt = nullptr;
+    QHBoxLayout* rewardCardsLayout = nullptr;
     QPushButton* btnResultPrimary = nullptr;
     QPushButton* btnResultMenu = nullptr;
 };

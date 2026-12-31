@@ -16,7 +16,7 @@ class Asgard : public Ship
         // =========================================================================
         // 1. SHIP-SPECIFIC ATTRIBUTES
         // =========================================================================
-        // Decided that this is a shield boost that is applied at the start of round. (Passive)
+        // Passive starting shield automatically granted at the beginning of each turn
         int shieldBoost;
 
     public:

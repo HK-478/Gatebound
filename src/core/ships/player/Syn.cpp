@@ -5,6 +5,7 @@
 #include "Syn.h"
 #include "core/config/GameConfig.h"
 #include "core/ships/Ship.h"
+#include <algorithm>
 #include <string>
 
 // =========================================================================
@@ -20,11 +21,30 @@ Syn::Syn()
 }
 
 // =========================================================================
-// 2. TURN LIFECYCLE & COMBAT RESET
+// 2. GATLING BARRAGE (Bonus Hits per Configured Stack Threshold)
+// =========================================================================
+void Syn::setGatlingBarrage(int value)
+{
+    this->gatlingBarrage = std::clamp(value, 0, GameConfig::combat().gatlingBarrageCap);
+}
+
+void Syn::addGatlingStacks(int amount)
+{
+    setGatlingBarrage(this->gatlingBarrage + amount);
+}
+
+int Syn::getBonusGatlingHits() const
+{
+    const int stacksPerHit = std::max(1, GameConfig::combat().gatlingStacksPerHit);
+    return std::max(0, this->gatlingBarrage) / stacksPerHit;
+}
+
+// =========================================================================
+// 3. TURN LIFECYCLE & COMBAT RESET
 // =========================================================================
 void Syn::onTurnStart()
 {
-    setEnergy(GameConfig::syn().energy);
+    setEnergy(getMaxEnergy());
     setShield(0);
     setEvasion(getBaseEvasion());
 }
@@ -37,7 +57,7 @@ void Syn::resetCombatStats()
 }
 
 // =========================================================================
-// 3. SPRITE RESOURCE IDENTIFIER
+// 4. SPRITE RESOURCE IDENTIFIER
 // =========================================================================
 std::string Syn::getSpritePath() const
 {

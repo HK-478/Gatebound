@@ -4,6 +4,7 @@
 
 #include "shipselectwidget.h"
 
+#include "core/config/GameConfig.h"
 #include "core/ships/player/Asgard.h"
 #include "core/ships/player/Katana.h"
 #include "core/ships/player/Syn.h"
@@ -71,7 +72,7 @@ ShipSelectWidget::ShipSelectWidget(QWidget* parent) :
         ui->lvKatana,
         katana,
         "M-Class Corvette (Interceptor)",
-        QString("Point Defense %1 (Mitigates hits)").arg(katana.getPointDefence())
+        QString("Point Defense -%1 DMG/Hit").arg(katana.getPointDefence())
     );
 
     setupShipCard(
@@ -80,7 +81,9 @@ ShipSelectWidget::ShipSelectWidget(QWidget* parent) :
         ui->lvSyn,
         syn,
         "L-Class Destroyer (Heavy Firepower)",
-        QString("Gatling Barrage %1 (Multi-hit)").arg(syn.getGatlingBarrage())
+        QString("Gatling Barrage %1 (+1 Hit / %2 Stacks)")
+            .arg(syn.getGatlingBarrage())
+            .arg(GameConfig::combat().gatlingStacksPerHit)
     );
 
     setupShipCard(
@@ -89,7 +92,7 @@ ShipSelectWidget::ShipSelectWidget(QWidget* parent) :
         ui->lvAsgard,
         asgard,
         "XL-Class Battleship (Dreadnought)",
-        QString("Shield Boost %1 (Heavy shields)").arg(asgard.getShieldBoost())
+        QString("Shield Boost +%1/Turn").arg(asgard.getShieldBoost())
     );
 
     ui->pbtnBack->setText(tr("Back"));

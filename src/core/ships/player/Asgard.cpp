@@ -24,7 +24,7 @@ Asgard::Asgard()
 // =========================================================================
 void Asgard::onTurnStart()
 {
-    setEnergy(GameConfig::asgard().energy);
+    setEnergy(getMaxEnergy());
     setShield(getShieldBoost());
     setEvasion(getBaseEvasion());
 }

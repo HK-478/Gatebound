@@ -12,7 +12,7 @@ int main(int argc, char* argv[])
     // Application metadata used by QStandardPaths (high-score storage) & QSettings (saved callsign)
     QCoreApplication::setOrganizationName("Gatebound");
     QCoreApplication::setApplicationName("Gatebound");
-    QCoreApplication::setApplicationVersion("0.9");
+    QCoreApplication::setApplicationVersion("1.0");
 
     // Load central balance config BEFORE building UI (external config.ini next to .exe overrides resource)
     const QString externalConfigPath = QDir(QCoreApplication::applicationDirPath()).filePath("config.ini");

@@ -5,15 +5,12 @@
 #include "battlewidget.h"
 
 #include "core/cards/Card.h"
-#include "core/cards/Deck.h"
 #include "core/config/GameConfig.h"
-#include "core/ships/enemies/XenonP.h"
 #include "core/ships/player/Asgard.h"
 #include "core/ships/player/Katana.h"
 #include "core/ships/player/Syn.h"
 #include "ui/components/cardwidget.h"
 
-#include <QFile>
 #include <QFont>
 #include <QFrame>
 #include <QGraphicsPixmapItem>
@@ -359,7 +356,7 @@ void BattleWidget::setupUi()
 }
 
 // =========================================================================
-// 2D. BATTLE RESULT OVERLAY (Sector Cleared / Run Victory / Defeat)
+// 2D. BATTLE RESULT OVERLAY (Wave/Sector Cleared, 1-of-3 Card Rewards & Run Summary)
 // =========================================================================
 void BattleWidget::setupResultOverlay()
 {
@@ -371,18 +368,18 @@ void BattleWidget::setupResultOverlay()
     auto* overlayLayout = new QVBoxLayout(resultOverlay);
     overlayLayout->setAlignment(Qt::AlignCenter);
 
-    auto* dialogFrame = new QFrame(resultOverlay);
-    dialogFrame->setObjectName("battleResultPanel");
-    dialogFrame->setFixedSize(500, 290);
-    dialogFrame->setStyleSheet(
+    resultDialogFrame = new QFrame(resultOverlay);
+    resultDialogFrame->setObjectName("battleResultPanel");
+    resultDialogFrame->setFixedSize(500, 300);
+    resultDialogFrame->setStyleSheet(
         "#battleResultPanel { border-image: url(:/ui/ui_panel_frame.png) 16 16 16 16 stretch stretch; }"
     );
 
-    auto* panelLayout = new QVBoxLayout(dialogFrame);
-    panelLayout->setContentsMargins(28, 24, 28, 24);
-    panelLayout->setSpacing(14);
+    auto* panelLayout = new QVBoxLayout(resultDialogFrame);
+    panelLayout->setContentsMargins(26, 20, 26, 20);
+    panelLayout->setSpacing(10);
 
-    lblResultTitle = new QLabel("SECTOR CLEARED", dialogFrame);
+    lblResultTitle = new QLabel("SECTOR CLEARED", resultDialogFrame);
     lblResultTitle->setAlignment(Qt::AlignCenter);
     lblResultTitle->setStyleSheet(
         "color: #52e078;"
@@ -393,21 +390,50 @@ void BattleWidget::setupResultOverlay()
         "background: transparent;"
     );
 
-    lblResultDetails = new QLabel("", dialogFrame);
+    lblResultDetails = new QLabel("", resultDialogFrame);
     lblResultDetails->setAlignment(Qt::AlignCenter);
     lblResultDetails->setWordWrap(true);
     lblResultDetails->setStyleSheet(
         "color: #d8ecff;"
         "font-family: 'Consolas', monospace;"
-        "font-size: 13px;"
+        "font-size: 12px;"
         "background: transparent;"
     );
 
+    // Optional 1-of-3 Universal Card Reward Picker (shown after every non-final Victory)
+    rewardSection = new QWidget(resultDialogFrame);
+    rewardSection->setStyleSheet("background: transparent;");
+    auto* rewardLayout = new QVBoxLayout(rewardSection);
+    rewardLayout->setContentsMargins(0, 4, 0, 4);
+    rewardLayout->setSpacing(6);
+
+    lblRewardPrompt = new QLabel("SELECT 1 OF 3 UNIVERSAL FLEET CARDS (OR SKIP)", rewardSection);
+    lblRewardPrompt->setAlignment(Qt::AlignCenter);
+    lblRewardPrompt->setStyleSheet(
+        "color: #7eeeff;"
+        "font-family: 'Consolas', monospace;"
+        "font-size: 12px;"
+        "font-weight: bold;"
+        "letter-spacing: 1px;"
+        "background: transparent;"
+    );
+
+    auto* rewardCardsHost = new QWidget(rewardSection);
+    rewardCardsHost->setStyleSheet("background: transparent;");
+    rewardCardsLayout = new QHBoxLayout(rewardCardsHost);
+    rewardCardsLayout->setContentsMargins(0, 0, 0, 0);
+    rewardCardsLayout->setSpacing(18);
+    rewardCardsLayout->setAlignment(Qt::AlignCenter);
+
+    rewardLayout->addWidget(lblRewardPrompt);
+    rewardLayout->addWidget(rewardCardsHost);
+    rewardSection->setVisible(false);
+
     auto* buttonRow = new QHBoxLayout();
     buttonRow->setSpacing(14);
-    btnResultPrimary = new QPushButton("Continue", dialogFrame);
-    btnResultPrimary->setFixedSize(185, 44);
-    btnResultMenu = new QPushButton("Main Menu", dialogFrame);
+    btnResultPrimary = new QPushButton("Continue", resultDialogFrame);
+    btnResultPrimary->setFixedSize(215, 44);
+    btnResultMenu = new QPushButton("Main Menu", resultDialogFrame);
     btnResultMenu->setFixedSize(160, 44);
 
     buttonRow->addStretch();
@@ -416,19 +442,21 @@ void BattleWidget::setupResultOverlay()
     buttonRow->addStretch();
 
     panelLayout->addWidget(lblResultTitle);
-    panelLayout->addWidget(lblResultDetails, 1);
+    panelLayout->addWidget(lblResultDetails);
+    panelLayout->addWidget(rewardSection, 1);
     panelLayout->addLayout(buttonRow);
-    overlayLayout->addWidget(dialogFrame);
+    overlayLayout->addWidget(resultDialogFrame);
 
     connect(btnResultPrimary, &QPushButton::clicked, this, [this] {
         if (lastResultVictory && !lastResultRunComplete)
         {
+            const int chosen = selectedRewardIndex;
             hideBattleResult();
-            emit nextSectorRequested();
+            emit nextEncounterRequested(chosen);
         }
         else
         {
-            emit runFinished(lastResultVictory, lastResultScore, currentStation, currentTurn);
+            emit runFinished();
         }
     });
 
@@ -462,57 +490,62 @@ void BattleWidget::setMaxEnergy(int maxEnergy)
     refreshHud();
 }
 
-void BattleWidget::startBattle(std::unique_ptr<Ship> selectedPlayerShip,
-                               std::unique_ptr<EnemyShip> targetEnemyShip,
-                               int stationNumber)
+void BattleWidget::bindBattle(Ship* player,
+                              EnemyShip* enemy,
+                              int sectorNumber,
+                              int encounterNumber,
+                              int normalEncountersPerSector)
 {
     hideBattleResult();
     customPlayerStatus.clear();
     enemyLockOnStacks = 0;
     playerInputEnabled = true;
 
-
-    // TODO: Move encounter spawning, CSV loading, and opening-hand draw into BattleManager
-    //       once BattleManager drives the combat loop.
-    playerShip = std::move(selectedPlayerShip);
-    enemyShip = targetEnemyShip ? std::move(targetEnemyShip) : std::make_unique<XenonP>();
-    currentStation = stationNumber;
+    playerShip = player;
+    enemyShip = enemy;
+    currentSector = std::max(1, sectorNumber);
+    currentEncounter = std::max(1, encounterNumber);
+    normalEncountersInSector = std::max(1, normalEncountersPerSector);
     currentTurn = 1;
 
-    if (playerShip && stationNumber == 1)
+    if (playerShip)
     {
-        playerMaxEnergy = std::max(1, playerShip->getEnergy());
+        playerMaxEnergy = std::max(1, playerShip->getMaxEnergy());
     }
-
-    if (playerShip && (stationNumber == 1 || (Deck::deck.empty() && Deck::hand.empty() && Deck::discard.empty())))
-    {
-        QFile file(":/data/cards.csv");
-        if (file.open(QIODevice::ReadOnly | QIODevice::Text))
-        {
-            const std::string csvContent = file.readAll().toStdString();
-            Deck::loadFromCsv(csvContent, playerShip->getName());
-        }
-    }
-
-    Deck::discardHand();
-    Deck::drawHand(GameConfig::combat().handSize);
-    setHandCards(Deck::hand);
-    updateDeckInfo(
-        static_cast<int>(Deck::deck.size()),
-        static_cast<int>(Deck::discard.size()),
-        static_cast<int>(Deck::exhaust.size())
-    );
 
     updateSceneSprites();
     updateEnemyStatus(0);
     setPlayerInputEnabled(true);
-    showCombatMessage(
-        enemyShip
-            ? QString("HOSTILE DETECTED: %1  //  TURN 1 — YOUR MOVE")
-                  .arg(QString::fromStdString(enemyShip->getName()).toUpper())
-            : QString("COMBAT LINK ESTABLISHED"),
-        QColor("#7eeeff")
-    );
+
+    if (enemyShip)
+    {
+        const QString enemyName = QString::fromStdString(enemyShip->getName()).toUpper();
+        if (enemyShip->isBoss() || isBossEncounter())
+        {
+            showCombatMessage(
+                QString("WARNING — SECTOR %1 BOSS DETECTED: %2  //  YOUR MOVE")
+                    .arg(currentSector)
+                    .arg(enemyName),
+                QColor("#ff6e7a")
+            );
+        }
+        else
+        {
+            showCombatMessage(
+                QString("SECTOR %1 WAVE %2/%3 — HOSTILE: %4  //  YOUR MOVE")
+                    .arg(currentSector)
+                    .arg(currentEncounter)
+                    .arg(normalEncountersInSector)
+                    .arg(enemyName),
+                QColor("#7eeeff")
+            );
+        }
+    }
+    else
+    {
+        showCombatMessage("COMBAT LINK ESTABLISHED", QColor("#7eeeff"));
+    }
+
     refreshHud();
 }
 
@@ -697,17 +730,19 @@ void BattleWidget::spawnFloatingText(const QString& text, const QColor& color, b
 // =========================================================================
 QString BattleWidget::buildDefaultPlayerPassiveText() const
 {
-    if (const auto* katana = dynamic_cast<const Katana*>(playerShip.get()))
+    if (const auto* katana = dynamic_cast<const Katana*>(playerShip))
     {
-        return QString("POINT DEFENSE: %1").arg(katana->getPointDefence());
+        return QString("POINT DEFENSE: -%1 DMG/HIT").arg(katana->getPointDefence());
     }
-    if (const auto* syn = dynamic_cast<const Syn*>(playerShip.get()))
+    if (const auto* syn = dynamic_cast<const Syn*>(playerShip))
     {
-        return QString("GATLING BARRAGE: %1").arg(syn->getGatlingBarrage());
+        return QString("GATLING BARRAGE: %1 (+%2 HIT)")
+            .arg(syn->getGatlingBarrage())
+            .arg(syn->getBonusGatlingHits());
     }
-    if (const auto* asgard = dynamic_cast<const Asgard*>(playerShip.get()))
+    if (const auto* asgard = dynamic_cast<const Asgard*>(playerShip))
     {
-        return QString("SHIELD BOOST: +%1").arg(asgard->getShieldBoost());
+        return QString("SHIELD BOOST: +%1/TURN").arg(asgard->getShieldBoost());
     }
     return "SYSTEMS: NOMINAL";
 }
@@ -777,7 +812,177 @@ void BattleWidget::setPlayerInputEnabled(bool enabled)
     updateHandPlayability();
 }
 
-void BattleWidget::showBattleResult(bool victory, bool runComplete, int score, const QString& summary)
+void BattleWidget::clearRewardLayout()
+{
+    if (!rewardCardsLayout)
+    {
+        return;
+    }
+
+    while (QLayoutItem* item = rewardCardsLayout->takeAt(0))
+    {
+        if (QWidget* w = item->widget())
+        {
+            w->deleteLater();
+        }
+        delete item;
+    }
+    displayedRewardChoices.clear();
+    selectedRewardIndex = -1;
+    hasRewardChoices = false;
+}
+
+void BattleWidget::populateRewardChoices(const std::vector<Card>& rewardChoices)
+{
+    clearRewardLayout();
+
+    if (rewardChoices.empty() || !rewardSection || !rewardCardsLayout)
+    {
+        if (rewardSection)
+        {
+            rewardSection->setVisible(false);
+        }
+        if (resultDialogFrame)
+        {
+            resultDialogFrame->setFixedSize(500, 300);
+        }
+        return;
+    }
+
+    displayedRewardChoices = rewardChoices;
+    hasRewardChoices = true;
+    selectedRewardIndex = -1;
+
+    if (lblRewardPrompt)
+    {
+        lblRewardPrompt->setText("CHOOSE 1 OF 3 UNIVERSAL FLEET CARDS TO ADD TO YOUR DECK (OR SKIP)");
+        lblRewardPrompt->setStyleSheet(
+            "color: #7eeeff;"
+            "font-family: 'Consolas', monospace;"
+            "font-size: 12px;"
+            "font-weight: bold;"
+            "letter-spacing: 1px;"
+            "background: transparent;"
+        );
+    }
+
+    for (int i = 0; i < static_cast<int>(displayedRewardChoices.size()); ++i)
+    {
+        auto* cardWidget = new CardWidget(displayedRewardChoices[static_cast<std::size_t>(i)], i, rewardSection);
+        cardWidget->setCardWidth(152);
+        cardWidget->setPlayable(true);
+        cardWidget->setSelected(false);
+        applyCardModifiers(cardWidget);
+
+        connect(cardWidget, &CardWidget::clicked, this, [this](int idx) {
+            selectRewardCard(idx);
+        });
+        rewardCardsLayout->addWidget(cardWidget);
+    }
+
+    rewardSection->setVisible(true);
+    if (resultDialogFrame)
+    {
+        resultDialogFrame->setFixedSize(650, 505);
+    }
+}
+
+void BattleWidget::selectRewardCard(int choiceIndex)
+{
+    if (!hasRewardChoices || choiceIndex < 0 || choiceIndex >= static_cast<int>(displayedRewardChoices.size()))
+    {
+        return;
+    }
+
+    // Clicking the already selected reward toggles it off (allowing the player to skip)
+    selectedRewardIndex = (selectedRewardIndex == choiceIndex) ? -1 : choiceIndex;
+
+    if (rewardCardsLayout)
+    {
+        for (int i = 0; i < rewardCardsLayout->count(); ++i)
+        {
+            if (QLayoutItem* item = rewardCardsLayout->itemAt(i))
+            {
+                if (auto* cw = qobject_cast<CardWidget*>(item->widget()))
+                {
+                    cw->setSelected(cw->getHandIndex() == selectedRewardIndex);
+                }
+            }
+        }
+    }
+
+    if (lblRewardPrompt)
+    {
+        if (selectedRewardIndex >= 0)
+        {
+            const QString chosenName = QString::fromStdString(
+                displayedRewardChoices[static_cast<std::size_t>(selectedRewardIndex)].name
+            ).toUpper();
+            lblRewardPrompt->setText(QString("SELECTED REWARD: %1  (CLICK AGAIN TO UNSELECT)").arg(chosenName));
+            lblRewardPrompt->setStyleSheet(
+                "color: #ffdf55;"
+                "font-family: 'Consolas', monospace;"
+                "font-size: 12px;"
+                "font-weight: bold;"
+                "letter-spacing: 1px;"
+                "background: transparent;"
+            );
+        }
+        else
+        {
+            lblRewardPrompt->setText("CHOOSE 1 OF 3 UNIVERSAL FLEET CARDS TO ADD TO YOUR DECK (OR SKIP)");
+            lblRewardPrompt->setStyleSheet(
+                "color: #7eeeff;"
+                "font-family: 'Consolas', monospace;"
+                "font-size: 12px;"
+                "font-weight: bold;"
+                "letter-spacing: 1px;"
+                "background: transparent;"
+            );
+        }
+    }
+
+    updateResultPrimaryButtonText();
+}
+
+void BattleWidget::updateResultPrimaryButtonText()
+{
+    if (!btnResultPrimary)
+    {
+        return;
+    }
+
+    if (!lastResultVictory || lastResultRunComplete)
+    {
+        btnResultPrimary->setText("View Scoreboard");
+        return;
+    }
+
+    const bool bossFight = isBossEncounter() || (enemyShip && enemyShip->isBoss());
+    const QString nextStep = bossFight
+        ? QString("Next Sector")
+        : (currentEncounter >= normalEncountersInSector ? QString("Engage Boss") : QString("Next Wave"));
+
+    if (!hasRewardChoices)
+    {
+        btnResultPrimary->setText(nextStep);
+    }
+    else if (selectedRewardIndex >= 0)
+    {
+        btnResultPrimary->setText("Take Card & " + nextStep);
+    }
+    else
+    {
+        btnResultPrimary->setText("Skip & " + nextStep);
+    }
+}
+
+void BattleWidget::showBattleResult(bool victory,
+                                    bool runComplete,
+                                    int score,
+                                    int totalTurns,
+                                    const QString& summary,
+                                    const std::vector<Card>& rewardChoices)
 {
     lastResultVictory = victory;
     lastResultRunComplete = runComplete;
@@ -785,39 +990,60 @@ void BattleWidget::showBattleResult(bool victory, bool runComplete, int score, c
 
     setPlayerInputEnabled(false);
 
+    const bool bossFight = isBossEncounter() || (enemyShip && enemyShip->isBoss());
+
     if (victory && runComplete)
     {
         lblResultTitle->setText("VICTORY — GATE SECURED!");
         lblResultTitle->setStyleSheet("color: #ffdf55; font-family: 'Consolas', monospace; font-size: 24px; font-weight: bold; letter-spacing: 2px; background: transparent;");
-        btnResultPrimary->setText("View Scoreboard");
+    }
+    else if (victory && bossFight)
+    {
+        lblResultTitle->setText(QString("SECTOR %1 CLEARED!").arg(currentSector));
+        lblResultTitle->setStyleSheet("color: #ffdf55; font-family: 'Consolas', monospace; font-size: 24px; font-weight: bold; letter-spacing: 2px; background: transparent;");
     }
     else if (victory)
     {
-        lblResultTitle->setText(QString("SECTOR %1 CLEARED!").arg(currentStation));
+        lblResultTitle->setText(
+            QString("WAVE %1/%2 CLEARED!").arg(currentEncounter).arg(normalEncountersInSector)
+        );
         lblResultTitle->setStyleSheet("color: #52e078; font-family: 'Consolas', monospace; font-size: 24px; font-weight: bold; letter-spacing: 2px; background: transparent;");
-        btnResultPrimary->setText("Next Sector");
     }
     else
     {
         lblResultTitle->setText("HULL BREACHED — DEFEAT");
         lblResultTitle->setStyleSheet("color: #ff6e7a; font-family: 'Consolas', monospace; font-size: 24px; font-weight: bold; letter-spacing: 2px; background: transparent;");
-        btnResultPrimary->setText("View Scoreboard");
     }
 
     const QString shipName = playerShip ? QString::fromStdString(playerShip->getName()) : "Unknown";
-    QString details = QString("PILOT: %1   |   SHIP: %2\nSECTOR REACHED: %3   |   TURNS: %4\nSCORE: %5")
+    const QString stageTag = bossFight
+        ? QString("SECTOR %1 (BOSS)").arg(currentSector)
+        : QString("SECTOR %1 (WAVE %2/%3)").arg(currentSector).arg(currentEncounter).arg(normalEncountersInSector);
+
+    QString details = QString("PILOT: %1   |   SHIP: %2   |   STAGE: %3   |   TURNS: %4   |   SCORE: %5")
         .arg(pilotCallsign.toUpper())
         .arg(shipName.toUpper())
-        .arg(currentStation)
-        .arg(currentTurn)
+        .arg(stageTag)
+        .arg(totalTurns)
         .arg(score);
 
     if (!summary.trimmed().isEmpty())
     {
-        details += "\n\n" + summary.trimmed();
+        details += "\n" + summary.trimmed();
     }
 
     lblResultDetails->setText(details);
+
+    if (victory && !runComplete)
+    {
+        populateRewardChoices(rewardChoices);
+    }
+    else
+    {
+        populateRewardChoices({});
+    }
+    updateResultPrimaryButtonText();
+
     resultOverlay->setGeometry(rect());
     resultOverlay->raise();
     resultOverlay->setVisible(true);
@@ -825,6 +1051,7 @@ void BattleWidget::showBattleResult(bool victory, bool runComplete, int score, c
 
 void BattleWidget::hideBattleResult()
 {
+    clearRewardLayout();
     if (resultOverlay)
     {
         resultOverlay->setVisible(false);
@@ -833,10 +1060,14 @@ void BattleWidget::hideBattleResult()
 
 void BattleWidget::refreshHud()
 {
+    const bool bossFight = isBossEncounter() || (enemyShip && enemyShip->isBoss());
     lblEncounter->setText(
-        enemyShip && enemyShip->isBoss()
-            ? QString("SECTOR %1 - BOSS ENCOUNTER").arg(currentStation)
-            : QString("SECTOR %1 - COMBAT").arg(currentStation)
+        bossFight
+            ? QString("SECTOR %1  •  BOSS FIGHT").arg(currentSector)
+            : QString("SECTOR %1  •  WAVE %2 / %3")
+                  .arg(currentSector)
+                  .arg(currentEncounter)
+                  .arg(normalEncountersInSector)
     );
     lblTurn->setText(QString("TURN %1").arg(currentTurn));
 
@@ -854,8 +1085,8 @@ void BattleWidget::refreshHud()
         barPlayerShield->setValue(playerShip->getShield());
         barPlayerShield->setFormat(QString("SHIELD %1").arg(playerShip->getShield()));
 
-        // Uses cached starting energy (or setMaxEnergy()); swap to playerShip->getMaxEnergy() once added to Ship.h
-        const int displayMaxEnergy = std::max(playerMaxEnergy, playerShip->getEnergy());
+        const int baseMaxEnergy = playerShip->getMaxEnergy() > 0 ? playerShip->getMaxEnergy() : playerMaxEnergy;
+        const int displayMaxEnergy = std::max(baseMaxEnergy, playerShip->getEnergy());
         lblEnergy->setText(QString("%1 / %2").arg(playerShip->getEnergy()).arg(displayMaxEnergy));
 
         lblPlayerStatus->setText(
@@ -919,6 +1150,42 @@ void BattleWidget::clearHandLayout()
     }
 }
 
+void BattleWidget::applyCardModifiers(CardWidget* cardWidget) const
+{
+    if (!cardWidget)
+    {
+        return;
+    }
+
+    const Card& card = cardWidget->getCard();
+    int bonusPerHit = 0;
+    int flatBonus = 0;
+    int bonusHits = 0;
+
+    if (card.damage > 0)
+    {
+        if (card.weaponClass == "Gatling")
+        {
+            if (const auto* syn = dynamic_cast<const Syn*>(playerShip))
+            {
+                bonusHits = syn->getBonusGatlingHits();
+            }
+        }
+
+        if (card.weaponClass == "Missile" && enemyLockOnStacks > 0)
+        {
+            bonusPerHit += enemyLockOnStacks * GameConfig::combat().lockOnDamagePerStack;
+        }
+
+        if (card.specialEffect == "SHIELD_DAMAGE_BONUS" && playerShip)
+        {
+            flatBonus += (playerShip->getShield() * card.specialValue) / 100;
+        }
+    }
+
+    cardWidget->setDamageModifiers(bonusPerHit, flatBonus, bonusHits);
+}
+
 void BattleWidget::updateHandPlayability()
 {
     for (int i = 0; i < handLayout->count(); ++i)
@@ -930,6 +1197,7 @@ void BattleWidget::updateHandPlayability()
                 const bool canAfford = playerInputEnabled
                     && (!playerShip || playerShip->getEnergy() >= cardWidget->getCard().energyCost);
                 cardWidget->setPlayable(canAfford);
+                applyCardModifiers(cardWidget);
             }
         }
     }
@@ -967,6 +1235,7 @@ void BattleWidget::setHandCards(const std::vector<Card>& handCards)
         auto* cardWidget = new CardWidget(card, i, handContainer);
         cardWidget->setCardWidth(cardWidth);
         cardWidget->setPlayable(playerInputEnabled && (!playerShip || playerShip->getEnergy() >= card.energyCost));
+        applyCardModifiers(cardWidget);
 
         connect(cardWidget, &CardWidget::clicked, this, &BattleWidget::cardPlayed);
         handLayout->addWidget(cardWidget);

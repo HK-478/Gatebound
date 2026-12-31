@@ -10,7 +10,7 @@
 #include "Card.h"
 
 // =========================================================================
-// DECK CLASS (Static Card Manager for Draw Pile, Active Hand & Discard Pile)
+// DECK CLASS (Static Card Manager for Draw, Hand, Discard, Exhaust & Reward Pool)
 // =========================================================================
 class Deck
 {
@@ -46,6 +46,7 @@ class Deck
         static Card playCard(int handIndex);
         static Card showCard();
         static void resetForNewBattle();
+        static std::vector<Card> drawRewardChoices(int count = 3);
 
         // =========================================================================
         // 4. DATA LOADING (Pure C++ CSV Parser)

@@ -4,9 +4,13 @@
 
 #ifndef GATEBOUND_MAINWINDOW_H
 #define GATEBOUND_MAINWINDOW_H
+
 #include <QMainWindow>
 #include <QString>
+#include <QtGlobal>
+#include <memory>
 
+class BattleManager;
 class BattleWidget;
 class QLineEdit;
 class ScoreBoardWidget;
@@ -22,7 +26,7 @@ namespace Ui
 QT_END_NAMESPACE
 
 // =========================================================================
-// MAIN WINDOW (Root Screen Router, Pilot Callsign Input & Score Handoff)
+// MAIN WINDOW (Root Screen Router, BattleManager Bridge & Score Handoff)
 // =========================================================================
 class MainWindow : public QMainWindow
 {
@@ -39,6 +43,13 @@ private:
     void setupCallsignPanel();
     void persistPilotName() const;
 
+    // BattleManager <-> BattleWidget synchronization & combat event handlers
+    void syncBattleUi();
+    void handleCardPlayed(int handIndex);
+    void handleEndTurn();
+    void handleNextEncounter(int selectedRewardIndex);
+    void abortActiveRun();
+
     Ui::MainWindow* ui = nullptr;
     QLineEdit* lePilotName = nullptr;
 
@@ -46,10 +57,9 @@ private:
     ScoreBoardWidget* scoreBoard = nullptr;
     BattleWidget* battleWidget = nullptr;
 
+    std::unique_ptr<BattleManager> battleManager;
     QString activeShipName;
-
-    // TODO: Store std::unique_ptr<BattleManager> battleManager here once BattleManager
-    //       is implemented and connect battleWidget->cardPlayed / endTurnClicked to it.
+    quint64 activeRunToken = 0;
 };
 
 

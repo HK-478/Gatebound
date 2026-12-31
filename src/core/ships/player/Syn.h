@@ -24,10 +24,13 @@ class Syn : public Ship
         // =========================================================================
         Syn();
 
-        void setGatlingBarrage(int value) {this->gatlingBarrage = value;};
+        void setGatlingBarrage(int value);
 
         int getGatlingBarrage() const {return this->gatlingBarrage;};
-        void addGatlingStacks(int amount) {this->gatlingBarrage += amount;};
+        void addGatlingStacks(int amount);
+
+        // Every N Gatling Barrage stacks grants +1 bonus hit on Gatling cards
+        int getBonusGatlingHits() const;
 
         // =========================================================================
         // 3. SHIP INTERFACE OVERRIDES

@@ -8,6 +8,18 @@
 #include <string>
 
 // =========================================================================
+// 0. DAMAGE RESULT PAYLOAD (Returned by Ship::takeDamage for Combat & UI)
+// =========================================================================
+struct DamageResult
+{
+    bool dodged = false;
+    int shieldAbsorbed = 0;
+    int hullDamage = 0;
+
+    int totalDamage() const { return shieldAbsorbed + hullDamage; }
+};
+
+// =========================================================================
 // SHIP BASE CLASS (Abstract Base for All Player & Enemy Vessels)
 // =========================================================================
 class Ship
@@ -21,11 +33,9 @@ class Ship
         int maxHull;
         int shield = 0;
         int energy;
+        int maxEnergy;
         int evasion = 0;
         int baseEvasion = 0;
-        // TODO: Add combat status effect fields (or a StatusEffects struct) for mechanics
-        //       used by cards.csv: e.g. lockOnStacks (extra missile damage taken),
-        //       missileIntercepts (from INTERCEPT_MISSILE), and an evasion cap constant.
 
     public:
         // =========================================================================
@@ -44,6 +54,7 @@ class Ship
         void setMaxHull(int value) {this->maxHull = value;};
         void setShield(int value) {this->shield = value;};
         void setEnergy(int value) {this->energy = value;};
+        void setMaxEnergy(int value) {this->maxEnergy = value;};
         void setEvasion(int value) {this->evasion = value;};
         void setBaseEvasion(int value) {this->baseEvasion = value;};
 
@@ -52,16 +63,14 @@ class Ship
         int getMaxHull() const { return maxHull;};
         int getShield() const { return shield;};
         int getEnergy() const { return energy;};
+        int getMaxEnergy() const { return maxEnergy;};
         int getEvasion() const { return evasion;};
         int getBaseEvasion() const { return baseEvasion;};
 
         // =========================================================================
         // 4. COMBAT ACTIONS & STATUS HELPERS
         // =========================================================================
-        // TODO: Extend takeDamage() to support shield-piercing percentage (for PIERCE_SHIELD),
-        //       evasion roll checks (with a max cap like 60-75%), and optionally return a
-        //       DamageResult (dodged, shieldAbsorbed, hullDamage) for UI animations/combat log.
-        void takeDamage(int damage);
+        DamageResult takeDamage(int damage, int shieldPiercePercent = 0);
         bool isAlive() const { return hull > 0;};
         void addShield(int value) {this->shield += value;};
         void heal(int value) {this->hull + value < maxHull ? this->hull += value : this->hull = maxHull;};

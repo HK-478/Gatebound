@@ -121,38 +121,38 @@ void GameConfig::resetDefaults()
     combatCfg = CombatConfig{};
     scoringCfg = ScoringConfig{};
 
-    katanaCfg = {"Katana", 75, 3, 20, 10, "katana.png"};
-    synCfg    = {"Syn", 100, 4, 10, 1, "syn.png"};
-    asgardCfg = {"Asgard", 130, 4, 5, 10, "asgard.png"};
+    katanaCfg = {"Katana", 60, 3, 15, 1, "katana.png"};
+    synCfg    = {"Syn", 95, 4, 10, 1, "syn.png"};
+    asgardCfg = {"Asgard", 105, 5, 5, 4, "asgard.png"};
 
     xenonPCfg = {
-        "Xenon P", 55, 15, false, 100, "xenon_p.png",
+        "Xenon P", 58, 12, false, 100, "xenon_p.png",
         {
-            {5, 2, 0, 0},
-            {7, 1, 6, 0},
-            {0, 0, 10, 0},
-            {4, 3, 0, 0}
+            {6, 2, 0, 0},
+            {8, 1, 6, 0},
+            {0, 0, 12, 0},
+            {5, 3, 0, 0}
         }
     };
 
     xenonKCfg = {
-        "Xenon K", 95, 5, false, 250, "xenon_k.png",
+        "Xenon K", 105, 5, false, 250, "xenon_k.png",
         {
-            {12, 1, 0, 0},
-            {0, 0, 14, 0},
-            {10, 1, 8, 0},
-            {9, 2, 0, 0}
+            {14, 1, 0, 0},
+            {0, 0, 16, 0},
+            {12, 1, 10, 0},
+            {11, 2, 0, 0}
         }
     };
 
     xenonICfg = {
-        "Xenon I", 175, 0, true, 500, "xenon_i.png",
+        "Xenon I", 240, 0, true, 500, "xenon_i.png",
         {
-            {8, 2, 0, 0},
-            {12, 1, 14, 0},
-            {0, 0, 18, 0},
-            {10, 3, 0, 0},
-            {0, 0, 16, 8}
+            {12, 2, 0, 0},
+            {16, 1, 16, 0},
+            {0, 0, 22, 0},
+            {14, 3, 0, 0},
+            {0, 0, 18, 12}
         }
     };
 
@@ -230,11 +230,18 @@ bool GameConfig::loadFromIni(const std::string& iniContent)
         if (currentSection == "Combat")
         {
             if (key == "hand_size")                         parseInt(val, combatCfg.handSize);
+            else if (key == "max_hand_size")                parseInt(val, combatCfg.maxHandSize);
             else if (key == "max_sectors")                  parseInt(val, combatCfg.maxSectors);
+            else if (key == "normal_encounter" || key == "normal_encounters_per_sector")
+                parseInt(val, combatCfg.normalEncountersPerSector);
             else if (key == "evasion_cap")                  parseInt(val, combatCfg.evasionCap);
+            else if (key == "point_defense_cap")            parseInt(val, combatCfg.pointDefenseCap);
+            else if (key == "gatling_stacks_per_hit")       parseInt(val, combatCfg.gatlingStacksPerHit);
+            else if (key == "gatling_barrage_cap")          parseInt(val, combatCfg.gatlingBarrageCap);
             else if (key == "lock_on_damage_per_stack")     parseInt(val, combatCfg.lockOnDamagePerStack);
             else if (key == "lock_on_decay_on_missile")     parseInt(val, combatCfg.lockOnDecayOnMissile);
             else if (key == "overload_beam_energy_penalty") parseInt(val, combatCfg.overloadBeamEnergyPenalty);
+            else if (key == "encounter_repair_percent")     parseInt(val, combatCfg.encounterRepairPercent);
             else if (key == "sector_repair_percent")        parseInt(val, combatCfg.sectorRepairPercent);
         }
         else if (currentSection == "Scoring")

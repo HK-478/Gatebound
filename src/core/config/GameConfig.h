@@ -14,11 +14,17 @@
 struct CombatConfig
 {
     int handSize = 5;
+    int maxHandSize = 8;
     int maxSectors = 3;
-    int evasionCap = 65;
+    int normalEncountersPerSector = 4;
+    int evasionCap = 50;
+    int pointDefenseCap = 3;
+    int gatlingStacksPerHit = 2;
+    int gatlingBarrageCap = 6;
     int lockOnDamagePerStack = 2;
     int lockOnDecayOnMissile = 1;
-    int overloadBeamEnergyPenalty = 1;
+    int overloadBeamEnergyPenalty = 2;
+    int encounterRepairPercent = 5;
     int sectorRepairPercent = 25;
 };
 

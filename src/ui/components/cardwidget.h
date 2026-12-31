@@ -57,8 +57,8 @@ public:
     void setSelected(bool isSelected);
     bool isSelected() const { return selected; }
 
-    // Optional live damage preview modifiers (e.g. Syn Gatling stacks, Lock-On, Shield bonus)
-    void setDamageModifiers(int bonusPerHit, int flatBonus = 0);
+    // Optional live damage preview modifiers (e.g. Lock-On, Shield bonus, Syn Gatling bonus hits)
+    void setDamageModifiers(int bonusPerHit, int flatBonus = 0, int bonusHits = 0);
 
     // Scales the widget cleanly while preserving the 192:272 frame aspect + hover headroom
     void setCardWidth(int cardWidth);
@@ -114,6 +114,7 @@ private:
 
     int damageBonusPerHit = 0;
     int damageFlatBonus = 0;
+    int damageBonusHits = 0;
 
     qreal hoverOffset = 0.0;
     QPropertyAnimation* hoverAnim = nullptr;

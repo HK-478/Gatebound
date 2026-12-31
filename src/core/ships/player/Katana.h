@@ -24,12 +24,12 @@ class Katana : public Ship
         // =========================================================================
         Katana();
 
-        void setPointDefence(int value) {this->pointDefence = value;};
+        void setPointDefence(int value);
 
         int getPointDefence() const {return this->pointDefence;};
 
-        void addPointDefence(int amount) {this->pointDefence += amount;};
-        int reduceIncomingHit(int incomingHit) const {return incomingHit - this->pointDefence;};
+        void addPointDefence(int amount);
+        int reduceIncomingHit(int incomingHit) const;
 
         // =========================================================================
         // 3. SHIP INTERFACE OVERRIDES

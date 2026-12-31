@@ -36,15 +36,15 @@ struct StatPill
 };
 
 // Extracts concise combat-value pills so players can scan card stats at a glance
-std::vector<StatPill> collectStatPills(const Card& card, int bonusPerHit, int flatBonus)
+std::vector<StatPill> collectStatPills(const Card& card, int bonusPerHit, int flatBonus, int bonusHits)
 {
     std::vector<StatPill> pills;
 
     if (card.damage > 0)
     {
-        const int hits = std::max(1, card.hits);
+        const int hits = std::max(1, card.hits) + std::max(0, bonusHits);
         const int effectivePerHit = std::max(0, card.damage + bonusPerHit);
-        const bool boosted = (bonusPerHit > 0 || flatBonus > 0);
+        const bool boosted = (bonusPerHit > 0 || flatBonus > 0 || bonusHits > 0);
         const QColor dmgColor = boosted ? QColor("#ffdf55") : QColor("#ff6e7a");
 
         QString dmg;
@@ -284,15 +284,16 @@ void CardWidget::setSelected(bool isSelected)
     update();
 }
 
-void CardWidget::setDamageModifiers(int bonusPerHit, int flatBonus)
+void CardWidget::setDamageModifiers(int bonusPerHit, int flatBonus, int bonusHits)
 {
-    if (damageBonusPerHit == bonusPerHit && damageFlatBonus == flatBonus)
+    if (damageBonusPerHit == bonusPerHit && damageFlatBonus == flatBonus && damageBonusHits == bonusHits)
     {
         return;
     }
 
     damageBonusPerHit = bonusPerHit;
     damageFlatBonus = flatBonus;
+    damageBonusHits = bonusHits;
     updateTooltip();
     update();
 }
@@ -484,7 +485,7 @@ void CardWidget::paintEvent(QPaintEvent* /*event*/)
 
     // --- E. Middle Artwork Viewport (Native Box: x=18..174, y=56..156) ---
     const QRectF artBox = mapRect(18.0, 56.0, 156.0, 100.0);
-    const std::vector<StatPill> pills = collectStatPills(cardData, damageBonusPerHit, damageFlatBonus);
+    const std::vector<StatPill> pills = collectStatPills(cardData, damageBonusPerHit, damageFlatBonus, damageBonusHits);
     const qreal pillStripHeight = pills.empty() ? 0.0 : (22.0 * scaleY);
 
     // Draw centered 8-bit weapon or icon sprite in the upper/center viewport
@@ -676,7 +677,7 @@ void CardWidget::updateTooltip()
     QStringList statLines;
     if (cardData.damage > 0)
     {
-        const int hits = std::max(1, cardData.hits);
+        const int hits = std::max(1, cardData.hits) + std::max(0, damageBonusHits);
         const int perHit = std::max(0, cardData.damage + damageBonusPerHit);
         const int total = perHit * hits + damageFlatBonus;
         statLines << (hits > 1
