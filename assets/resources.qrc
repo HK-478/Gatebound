@@ -48,5 +48,6 @@
     </qresource>
     <qresource prefix="/data">
         <file alias="cards.csv">data/cards.csv</file>
+        <file alias="config.ini">data/config.ini</file>
     </qresource>
 </RCC>

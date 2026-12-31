@@ -21,6 +21,8 @@
 #include <cmath>
 #include <vector>
 
+#include "core/cards/Card.h"
+
 // =========================================================================
 // 0. FILE-LOCAL RENDERING HELPERS (Only Visible Inside cardwidget.cpp)
 // =========================================================================
@@ -78,61 +80,61 @@ std::vector<StatPill> collectStatPills(const Card& card, int bonusPerHit, int fl
             QColor("#6ef5c8")
         });
     }
-    if (card.hull_repair > 0)
+    if (card.hullRepair > 0)
     {
         pills.push_back({
-            QString("+%1 HULL").arg(card.hull_repair),
-            QString("+%1HP").arg(card.hull_repair),
+            QString("+%1 HULL").arg(card.hullRepair),
+            QString("+%1HP").arg(card.hullRepair),
             QColor("#52e078")
         });
     }
-    if (card.energy_gain > 0)
+    if (card.energyGain > 0)
     {
         pills.push_back({
-            QString("+%1 NRG").arg(card.energy_gain),
-            QString("+%1E").arg(card.energy_gain),
+            QString("+%1 NRG").arg(card.energyGain),
+            QString("+%1E").arg(card.energyGain),
             QColor("#ffdf55")
         });
     }
-    if (card.draw_cards > 0)
+    if (card.drawCards > 0)
     {
         pills.push_back({
-            QString("+%1 DRW").arg(card.draw_cards),
-            QString("+%1C").arg(card.draw_cards),
+            QString("+%1 DRW").arg(card.drawCards),
+            QString("+%1C").arg(card.drawCards),
             QColor("#d8ecff")
         });
     }
 
     // Add concise badge for key special mechanics when the pill strip still has space
-    if (pills.size() < 3 && !card.special_effect.empty() && card.special_effect != "NONE")
+    if (pills.size() < 3 && !card.specialEffect.empty() && card.specialEffect != "NONE")
     {
-        if (card.special_effect == "PIERCE_SHIELD")
+        if (card.specialEffect == "PIERCE_SHIELD")
         {
-            pills.push_back({QString("PRC %1%").arg(card.special_value), "PRC", QColor("#ffb85c")});
+            pills.push_back({QString("PRC %1%").arg(card.specialValue), "PRC", QColor("#ffb85c")});
         }
-        else if (card.special_effect == "LOCK_ON")
+        else if (card.specialEffect == "LOCK_ON")
         {
-            pills.push_back({QString("LCK +%1").arg(card.special_value), QString("L+%1").arg(card.special_value), QColor("#ff9b55")});
+            pills.push_back({QString("LCK +%1").arg(card.specialValue), QString("L+%1").arg(card.specialValue), QColor("#ff9b55")});
         }
-        else if (card.special_effect == "INTERCEPT_MISSILE")
+        else if (card.specialEffect == "INTERCEPT_MISSILE")
         {
             pills.push_back({"CIWS", "CIWS", QColor("#7eeeff")});
         }
-        else if (card.special_effect == "GATLING_STACK")
+        else if (card.specialEffect == "GATLING_STACK")
         {
-            pills.push_back({QString("STK +%1").arg(card.special_value), QString("S+%1").arg(card.special_value), QColor("#ffd452")});
+            pills.push_back({QString("STK +%1").arg(card.specialValue), QString("S+%1").arg(card.specialValue), QColor("#ffd452")});
         }
-        else if (card.special_effect == "SHIELD_BOOST")
+        else if (card.specialEffect == "SHIELD_BOOST")
         {
-            pills.push_back({QString("BST +%1").arg(card.special_value), QString("B+%1").arg(card.special_value), QColor("#48dcff")});
+            pills.push_back({QString("BST +%1").arg(card.specialValue), QString("B+%1").arg(card.specialValue), QColor("#48dcff")});
         }
-        else if (card.special_effect == "OVERLOAD_BEAM")
+        else if (card.specialEffect == "OVERLOAD_BEAM")
         {
             pills.push_back({"OVRLD", "OVL", QColor("#ffd452")});
         }
-        else if (card.special_effect == "SHIELD_DAMAGE_BONUS")
+        else if (card.specialEffect == "SHIELD_DAMAGE_BONUS")
         {
-            pills.push_back({QString("+%1%SHD").arg(card.special_value), "+SHD", QColor("#7eeeff")});
+            pills.push_back({QString("+%1%SHD").arg(card.specialValue), "+SHD", QColor("#7eeeff")});
         }
     }
 
@@ -455,7 +457,7 @@ void CardWidget::paintEvent(QPaintEvent* /*event*/)
     energyFont.setPixelSize(std::max(10, static_cast<int>(std::lround(17.0 * scaleY))));
     painter.setFont(energyFont);
 
-    const QString energyText = QString::number(cardData.energy_cost);
+    const QString energyText = QString::number(cardData.energyCost);
     painter.setPen(QColor(5, 8, 16, 220));
     painter.drawText(energyRect.translated(1.0, 1.0), Qt::AlignCenter, energyText);
     painter.setPen(playable ? QColor("#ffdf55") : QColor("#ff5a6a"));
@@ -683,11 +685,11 @@ void CardWidget::updateTooltip()
     }
     if (cardData.shield > 0)      statLines << QString("Shield: +%1").arg(cardData.shield);
     if (cardData.evasion > 0)     statLines << QString("Evasion: +%1%").arg(cardData.evasion);
-    if (cardData.hull_repair > 0) statLines << QString("Hull Repair: +%1").arg(cardData.hull_repair);
-    if (cardData.energy_gain > 0) statLines << QString("Energy Gain: +%1").arg(cardData.energy_gain);
-    if (cardData.draw_cards > 0)  statLines << QString("Draw Cards: +%1").arg(cardData.draw_cards);
+    if (cardData.hullRepair > 0) statLines << QString("Hull Repair: +%1").arg(cardData.hullRepair);
+    if (cardData.energyGain > 0) statLines << QString("Energy Gain: +%1").arg(cardData.energyGain);
+    if (cardData.drawCards > 0)  statLines << QString("Draw Cards: +%1").arg(cardData.drawCards);
 
-    const QString specialLabel = formatSpecialEffect(cardData.special_effect, cardData.special_value);
+    const QString specialLabel = formatSpecialEffect(cardData.specialEffect, cardData.specialValue);
     if (!specialLabel.isEmpty())
     {
         statLines << QString("Special: %1").arg(specialLabel);
@@ -701,7 +703,7 @@ void CardWidget::updateTooltip()
     )
         .arg(accent.name())
         .arg(QString::fromStdString(cardData.name).toHtmlEscaped())
-        .arg(cardData.energy_cost)
+        .arg(cardData.energyCost)
         .arg(formatTypeBanner().toHtmlEscaped());
 
     if (!statLines.isEmpty())
@@ -739,7 +741,7 @@ QColor CardWidget::typeAccentColor() const
 QString CardWidget::formatTypeBanner() const
 {
     QString typeShort = QString::fromStdString(cardData.type).toUpper();
-    QString weaponTag = QString::fromStdString(cardData.weapon_class);
+    QString weaponTag = QString::fromStdString(cardData.weaponClass);
 
     if (weaponTag.isEmpty() || weaponTag == "None")
     {

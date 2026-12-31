@@ -16,7 +16,8 @@ class Asgard : public Ship
         // =========================================================================
         // 1. SHIP-SPECIFIC ATTRIBUTES
         // =========================================================================
-        int schieldBoost;
+        // Decided that this is a shield boost that is applied at the start of round. (Passive)
+        int shieldBoost;
 
     public:
         // =========================================================================
@@ -24,15 +25,16 @@ class Asgard : public Ship
         // =========================================================================
         Asgard();
 
-        void setShieldBoost(int value) {this->schieldBoost = value;};
+        void setShieldBoost(int value) {this->shieldBoost = value;};
 
-        int getShieldBoost() const {return this->schieldBoost;};
+        int getShieldBoost() const {return this->shieldBoost;};
+        void addShieldBoost(int amount) {this->shieldBoost += amount;};
 
         // =========================================================================
         // 3. SHIP INTERFACE OVERRIDES
         // =========================================================================
-        void showShip() override;
         void onTurnStart() override;
+        void resetCombatStats() override;
         std::string getSpritePath() const override;
 };
 

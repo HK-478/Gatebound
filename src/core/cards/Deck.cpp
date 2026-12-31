@@ -73,10 +73,7 @@ Card Deck::playCard(int handIndex)
     {
         return Card{};
     }
-
     Card played = hand[handIndex];
-    hand.erase(hand.begin() + handIndex);
-    discard.push_back(played);
     return played;
 }
 
@@ -87,6 +84,28 @@ Card Deck::showCard()
         return Card{};
     }
     return deck.back();
+}
+
+void Deck::resetForNewBattle()
+{
+    // Gather all cards from hand, discard, and exhaust back into the draw pile
+    for (const Card& card : Deck::hand)
+    {
+        deck.push_back(card);
+    }
+    hand.clear();
+
+    for (const Card& card : Deck::discard)
+    {
+        deck.push_back(card);
+    }
+    discard.clear();
+
+    for (const Card& card : Deck::exhaust)
+    {
+        deck.push_back(card);
+    }
+    exhaust.clear();
 }
 
 // =========================================================================
@@ -139,28 +158,39 @@ bool Deck::loadFromCsv(const std::string& csvContent, const std::string& shipSet
             continue;
         }
 
-        Card card;
-        card.id             = cols[0];
-        card.ship_set       = cols[1];
-        card.name           = cols[2];
-        card.type           = cols[3];
-        card.weapon_class   = cols[4];
-        card.energy_cost    = std::stoi(cols[5]);
-        card.damage         = std::stoi(cols[6]);
-        card.hits           = std::stoi(cols[7]);
-        card.shield         = std::stoi(cols[8]);
-        card.evasion        = std::stoi(cols[9]);
-        card.hull_repair    = std::stoi(cols[10]);
-        card.energy_gain    = std::stoi(cols[11]);
-        card.draw_cards     = std::stoi(cols[12]);
-        card.special_effect = cols[13];
-        card.special_value  = std::stoi(cols[14]);
-        card.sprite         = cols[15];
-        card.description    = cols[16];
+        try
+        {
+            Card card;
+            card.id             = cols[0];
+            card.shipSet        = cols[1];
+            card.name           = cols[2];
+            card.type           = cols[3];
+            card.weaponClass    = cols[4];
+            card.energyCost     = std::stoi(cols[5]);
+            card.damage         = std::stoi(cols[6]);
+            card.hits           = std::stoi(cols[7]);
+            card.shield         = std::stoi(cols[8]);
+            card.evasion        = std::stoi(cols[9]);
+            card.hullRepair     = std::stoi(cols[10]);
+            card.energyGain     = std::stoi(cols[11]);
+            card.drawCards      = std::stoi(cols[12]);
+            card.specialEffect  = cols[13];
+            card.specialValue   = std::stoi(cols[14]);
+            card.sprite         = cols[15];
+            card.description    = cols[16];
+            card.exhaust        = (cols.size() > 17 && cols[17] != "0");
 
-        deck.push_back(card);
+            if (cols[1] == shipSet)
+                deck.push_back(card);
+
+            if (cols[1] == "Universal")
+                masterDeck.push_back(card);
+        }
+        catch (std::exception& e){
+        }
     }
 
     shuffle(deck);
+    shuffle(masterDeck);
     return !deck.empty();
 }

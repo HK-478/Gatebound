@@ -3,33 +3,45 @@
 //
 
 #include "XenonP.h"
+#include "core/config/GameConfig.h"
 
 // =========================================================================
-// 1. CONSTRUCTOR (Default Xenon P Corvette Stats)
+// 1. CONSTRUCTOR (Loads Xenon P Stats from assets/data/config.ini)
 // =========================================================================
-XenonP::XenonP() : EnemyShip("Xenon P", 55, 15, false)
+XenonP::XenonP()
+    : EnemyShip(GameConfig::xenonP().name,
+                GameConfig::xenonP().hull,
+                GameConfig::xenonP().evasion,
+                GameConfig::xenonP().boss,
+                GameConfig::xenonP().score)
 {
     chooseNextIntent();
 }
 
 // =========================================================================
-// 2. AI INTENT CYCLE (4-Turn Fast Strike & Shield Pattern)
+// 2. AI INTENT CYCLE (4-Turn Fast Strike & Shield Pattern from config.ini)
 // =========================================================================
 void XenonP::chooseNextIntent()
 {
+    const auto& intents = GameConfig::xenonP().intents;
+    const auto getCfg = [&](std::size_t idx, EnemyIntentConfig fallback) -> EnemyIntentConfig
+    {
+        return idx < intents.size() ? intents[idx] : fallback;
+    };
+
     switch (getTurnCounter() % 4)
     {
         case 0:
-            setIntent({IntentType::Attack, 5, 2, 0, 0, "Pulse Burst (5x2 DMG)"});
+            setIntent(makeIntent(IntentType::Attack, "Pulse Burst", getCfg(0, {5, 2, 0, 0})));
             break;
         case 1:
-            setIntent({IntentType::AttackAndDefend, 7, 1, 6, 0, "Flanking Strike (7 DMG / +6 Shield)"});
+            setIntent(makeIntent(IntentType::AttackAndDefend, "Flanking Strike", getCfg(1, {7, 1, 6, 0})));
             break;
         case 2:
-            setIntent({IntentType::Defend, 0, 0, 10, 0, "Subroutine Shield (+10 Shield)"});
+            setIntent(makeIntent(IntentType::Defend, "Subroutine Shield", getCfg(2, {0, 0, 10, 0})));
             break;
         default:
-            setIntent({IntentType::HeavyAttack, 4, 3, 0, 0, "Overclocked Salvo (4x3 DMG)"});
+            setIntent(makeIntent(IntentType::HeavyAttack, "Overclocked Salvo", getCfg(3, {4, 3, 0, 0})));
             break;
     }
 }
@@ -39,5 +51,5 @@ void XenonP::chooseNextIntent()
 // =========================================================================
 std::string XenonP::getSpritePath() const
 {
-    return "xenon_p.png";
+    return GameConfig::xenonP().sprite;
 }

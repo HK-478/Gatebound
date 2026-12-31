@@ -3,28 +3,37 @@
 //
 
 #include "Asgard.h"
+#include "core/config/GameConfig.h"
 #include "core/ships/Ship.h"
 #include <string>
 
 // =========================================================================
-// 1. CONSTRUCTOR (Default ATF Asgard Stats)
+// 1. CONSTRUCTOR (Loads ATF Asgard Stats from assets/data/config.ini)
 // =========================================================================
-Asgard::Asgard() : Ship("Asgard", 130, 5)
+Asgard::Asgard()
+    : Ship(GameConfig::asgard().name,
+           GameConfig::asgard().hull,
+           GameConfig::asgard().energy,
+           GameConfig::asgard().evasion)
 {
-    setShieldBoost(10);
+    setShieldBoost(GameConfig::asgard().specialValue);
 }
 
 // =========================================================================
-// 2. TURN LIFECYCLE & DISPLAY HOOKS
+// 2. TURN LIFECYCLE & COMBAT RESET
 // =========================================================================
-void Asgard::showShip()
-{
-
-}
-
 void Asgard::onTurnStart()
 {
+    setEnergy(GameConfig::asgard().energy);
+    setShield(getShieldBoost());
+    setEvasion(getBaseEvasion());
+}
 
+void Asgard::resetCombatStats()
+{
+    setEvasion(getBaseEvasion());
+    setShield(0);
+    setShieldBoost(GameConfig::asgard().specialValue);
 }
 
 // =========================================================================
@@ -32,5 +41,5 @@ void Asgard::onTurnStart()
 // =========================================================================
 std::string Asgard::getSpritePath() const
 {
-    return "asgard.png";
+    return GameConfig::asgard().sprite;
 }

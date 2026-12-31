@@ -20,15 +20,19 @@ class Ship
         int hull;
         int maxHull;
         int shield = 0;
-        int energy = 3;
-        int evasion;
+        int energy;
+        int evasion = 0;
+        int baseEvasion = 0;
+        // TODO: Add combat status effect fields (or a StatusEffects struct) for mechanics
+        //       used by cards.csv: e.g. lockOnStacks (extra missile damage taken),
+        //       missileIntercepts (from INTERCEPT_MISSILE), and an evasion cap constant.
 
     public:
         // =========================================================================
         // 2. CONSTRUCTORS & DESTRUCTOR
         // =========================================================================
         Ship();
-        Ship(std::string name, int hull, int evasion);
+        Ship(std::string name, int hull, int energy, int evasion);
 
         virtual ~Ship() = default;
 
@@ -41,6 +45,7 @@ class Ship
         void setShield(int value) {this->shield = value;};
         void setEnergy(int value) {this->energy = value;};
         void setEvasion(int value) {this->evasion = value;};
+        void setBaseEvasion(int value) {this->baseEvasion = value;};
 
         std::string getName() const { return name;};
         int getHull() const { return hull;};
@@ -48,20 +53,29 @@ class Ship
         int getShield() const { return shield;};
         int getEnergy() const { return energy;};
         int getEvasion() const { return evasion;};
+        int getBaseEvasion() const { return baseEvasion;};
 
         // =========================================================================
         // 4. COMBAT ACTIONS & STATUS HELPERS
         // =========================================================================
+        // TODO: Extend takeDamage() to support shield-piercing percentage (for PIERCE_SHIELD),
+        //       evasion roll checks (with a max cap like 60-75%), and optionally return a
+        //       DamageResult (dodged, shieldAbsorbed, hullDamage) for UI animations/combat log.
         void takeDamage(int damage);
         bool isAlive() const { return hull > 0;};
         void addShield(int value) {this->shield += value;};
-        void heal(int value) {this->hull += value;};
+        void heal(int value) {this->hull + value < maxHull ? this->hull += value : this->hull = maxHull;};
+        void spendEnergy(int cost) {this->energy -= cost;};
+        void addEnergy(int value) {this->energy += value;};
+        void resetEnergy() {this->energy = 0;};
+        void addEvasion(int value) {this->evasion += value;};
+
 
         // =========================================================================
         // 5. POLYMORPHIC SHIP INTERFACE (Implemented by Subclasses)
         // =========================================================================
-        virtual void showShip() = 0;
         virtual void onTurnStart() = 0;
+        virtual void resetCombatStats() = 0;
         virtual std::string getSpritePath() const = 0;
 
 };

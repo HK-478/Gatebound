@@ -3,33 +3,45 @@
 //
 
 #include "XenonK.h"
+#include "core/config/GameConfig.h"
 
 // =========================================================================
-// 1. CONSTRUCTOR (Default Xenon K Destroyer Stats)
+// 1. CONSTRUCTOR (Loads Xenon K Stats from assets/data/config.ini)
 // =========================================================================
-XenonK::XenonK() : EnemyShip("Xenon K", 95, 5, false)
+XenonK::XenonK()
+    : EnemyShip(GameConfig::xenonK().name,
+                GameConfig::xenonK().hull,
+                GameConfig::xenonK().evasion,
+                GameConfig::xenonK().boss,
+                GameConfig::xenonK().score)
 {
     chooseNextIntent();
 }
 
 // =========================================================================
-// 2. AI INTENT CYCLE (4-Turn Heavy Graviton & Shield Matrix Pattern)
+// 2. AI INTENT CYCLE (4-Turn Heavy Graviton & Shield Pattern from config.ini)
 // =========================================================================
 void XenonK::chooseNextIntent()
 {
+    const auto& intents = GameConfig::xenonK().intents;
+    const auto getCfg = [&](std::size_t idx, EnemyIntentConfig fallback) -> EnemyIntentConfig
+    {
+        return idx < intents.size() ? intents[idx] : fallback;
+    };
+
     switch (getTurnCounter() % 4)
     {
         case 0:
-            setIntent({IntentType::Attack, 12, 1, 0, 0, "Graviton Turret Volley (12 DMG)"});
+            setIntent(makeIntent(IntentType::Attack, "Graviton Turret Volley", getCfg(0, {12, 1, 0, 0})));
             break;
         case 1:
-            setIntent({IntentType::Defend, 0, 0, 14, 0, "Xenon Shield Matrix (+14 Shield)"});
+            setIntent(makeIntent(IntentType::Defend, "Xenon Shield Matrix", getCfg(1, {0, 0, 14, 0})));
             break;
         case 2:
-            setIntent({IntentType::AttackAndDefend, 10, 1, 8, 0, "Broadside Assault (10 DMG / +8 Shield)"});
+            setIntent(makeIntent(IntentType::AttackAndDefend, "Broadside Assault", getCfg(2, {10, 1, 8, 0})));
             break;
         default:
-            setIntent({IntentType::HeavyAttack, 9, 2, 0, 0, "Heavy Graviton Barrage (9x2 DMG)"});
+            setIntent(makeIntent(IntentType::HeavyAttack, "Heavy Graviton Barrage", getCfg(3, {9, 2, 0, 0})));
             break;
     }
 }
@@ -39,5 +51,5 @@ void XenonK::chooseNextIntent()
 // =========================================================================
 std::string XenonK::getSpritePath() const
 {
-    return "xenon_k.png";
+    return GameConfig::xenonK().sprite;
 }

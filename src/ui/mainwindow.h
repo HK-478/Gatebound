@@ -4,7 +4,6 @@
 
 #ifndef GATEBOUND_MAINWINDOW_H
 #define GATEBOUND_MAINWINDOW_H
-
 #include <QMainWindow>
 #include <QString>
 

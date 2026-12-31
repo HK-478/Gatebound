@@ -25,6 +25,10 @@ add_executable(Gatebound
         src/core/battle/BattleManager.cpp
         src/core/battle/BattleManager.h
 
+        # Core - Config
+        src/core/config/GameConfig.cpp
+        src/core/config/GameConfig.h
+
         # Core - Cards
         src/core/cards/Card.h
         src/core/cards/Deck.cpp

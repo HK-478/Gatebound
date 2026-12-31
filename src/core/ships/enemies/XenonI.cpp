@@ -3,36 +3,48 @@
 //
 
 #include "XenonI.h"
+#include "core/config/GameConfig.h"
 
 // =========================================================================
-// 1. CONSTRUCTOR (Default Xenon I Boss Battleship Stats)
+// 1. CONSTRUCTOR (Loads Xenon I Boss Stats from assets/data/config.ini)
 // =========================================================================
-XenonI::XenonI() : EnemyShip("Xenon I", 175, 0, true)
+XenonI::XenonI()
+    : EnemyShip(GameConfig::xenonI().name,
+                GameConfig::xenonI().hull,
+                GameConfig::xenonI().evasion,
+                GameConfig::xenonI().boss,
+                GameConfig::xenonI().score)
 {
     chooseNextIntent();
 }
 
 // =========================================================================
-// 2. BOSS AI INTENT CYCLE (5-Turn Escalation with Telegraphed Super-Salvo)
+// 2. BOSS AI INTENT CYCLE (5-Turn Escalation Pattern from config.ini)
 // =========================================================================
 void XenonI::chooseNextIntent()
 {
+    const auto& intents = GameConfig::xenonI().intents;
+    const auto getCfg = [&](std::size_t idx, EnemyIntentConfig fallback) -> EnemyIntentConfig
+    {
+        return idx < intents.size() ? intents[idx] : fallback;
+    };
+
     switch (getTurnCounter() % 5)
     {
         case 0:
-            setIntent({IntentType::Attack, 8, 2, 0, 0, "Graviton Twin Salvo (8x2 DMG)"});
+            setIntent(makeIntent(IntentType::Attack, "Graviton Twin Salvo", getCfg(0, {8, 2, 0, 0})));
             break;
         case 1:
-            setIntent({IntentType::AttackAndDefend, 12, 1, 14, 0, "Aegis Matrix & Barrage (12 DMG / +14 Shield)"});
+            setIntent(makeIntent(IntentType::AttackAndDefend, "Aegis Matrix & Barrage", getCfg(1, {12, 1, 14, 0})));
             break;
         case 2:
-            setIntent({IntentType::Charge, 0, 0, 18, 0, "Charging Graviton Core (+18 Shield)"});
+            setIntent(makeIntent(IntentType::Charge, "Charging Graviton Core", getCfg(2, {0, 0, 18, 0})));
             break;
         case 3:
-            setIntent({IntentType::HeavyAttack, 10, 3, 0, 0, "Obliteration Barrage (10x3 DMG)"});
+            setIntent(makeIntent(IntentType::HeavyAttack, "Obliteration Barrage", getCfg(3, {10, 3, 0, 0})));
             break;
         default:
-            setIntent({IntentType::Defend, 0, 0, 16, 8, "Repair Subroutines (+16 Shield / +8 Hull)"});
+            setIntent(makeIntent(IntentType::Defend, "Repair Subroutines", getCfg(4, {0, 0, 16, 8})));
             break;
     }
 }
@@ -42,5 +54,5 @@ void XenonI::chooseNextIntent()
 // =========================================================================
 std::string XenonI::getSpritePath() const
 {
-    return "xenon_i.png";
+    return GameConfig::xenonI().sprite;
 }

@@ -16,7 +16,7 @@ class Katana : public Ship
         // =========================================================================
         // 1. SHIP-SPECIFIC ATTRIBUTES
         // =========================================================================
-        int poinDefence;
+        int pointDefence;
 
     public:
         // =========================================================================
@@ -24,15 +24,18 @@ class Katana : public Ship
         // =========================================================================
         Katana();
 
-        void setPoinDefence(int value) {this->poinDefence = value;};
+        void setPointDefence(int value) {this->pointDefence = value;};
 
-        int getPoinDefence() {return this->poinDefence;};
+        int getPointDefence() const {return this->pointDefence;};
+
+        void addPointDefence(int amount) {this->pointDefence += amount;};
+        int reduceIncomingHit(int incomingHit) const {return incomingHit - this->pointDefence;};
 
         // =========================================================================
         // 3. SHIP INTERFACE OVERRIDES
         // =========================================================================
-        void showShip() override;
         void onTurnStart() override;
+        void resetCombatStats() override;
         std::string getSpritePath() const override;
 
 };

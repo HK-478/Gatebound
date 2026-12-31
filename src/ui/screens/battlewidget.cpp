@@ -6,6 +6,7 @@
 
 #include "core/cards/Card.h"
 #include "core/cards/Deck.h"
+#include "core/config/GameConfig.h"
 #include "core/ships/enemies/XenonP.h"
 #include "core/ships/player/Asgard.h"
 #include "core/ships/player/Katana.h"
@@ -470,6 +471,7 @@ void BattleWidget::startBattle(std::unique_ptr<Ship> selectedPlayerShip,
     enemyLockOnStacks = 0;
     playerInputEnabled = true;
 
+
     // TODO: Move encounter spawning, CSV loading, and opening-hand draw into BattleManager
     //       once BattleManager drives the combat loop.
     playerShip = std::move(selectedPlayerShip);
@@ -493,7 +495,7 @@ void BattleWidget::startBattle(std::unique_ptr<Ship> selectedPlayerShip,
     }
 
     Deck::discardHand();
-    Deck::drawHand(5);
+    Deck::drawHand(GameConfig::combat().handSize);
     setHandCards(Deck::hand);
     updateDeckInfo(
         static_cast<int>(Deck::deck.size()),
@@ -926,7 +928,7 @@ void BattleWidget::updateHandPlayability()
             if (auto* cardWidget = qobject_cast<CardWidget*>(item->widget()))
             {
                 const bool canAfford = playerInputEnabled
-                    && (!playerShip || playerShip->getEnergy() >= cardWidget->getCard().energy_cost);
+                    && (!playerShip || playerShip->getEnergy() >= cardWidget->getCard().energyCost);
                 cardWidget->setPlayable(canAfford);
             }
         }
@@ -964,7 +966,7 @@ void BattleWidget::setHandCards(const std::vector<Card>& handCards)
         const Card& card = handCards[i];
         auto* cardWidget = new CardWidget(card, i, handContainer);
         cardWidget->setCardWidth(cardWidth);
-        cardWidget->setPlayable(playerInputEnabled && (!playerShip || playerShip->getEnergy() >= card.energy_cost));
+        cardWidget->setPlayable(playerInputEnabled && (!playerShip || playerShip->getEnergy() >= card.energyCost));
 
         connect(cardWidget, &CardWidget::clicked, this, &BattleWidget::cardPlayed);
         handLayout->addWidget(cardWidget);

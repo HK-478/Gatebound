@@ -16,7 +16,7 @@ class Syn : public Ship
         // =========================================================================
         // 1. SHIP-SPECIFIC ATTRIBUTES
         // =========================================================================
-        int gatlingBarage;
+        int gatlingBarrage;
 
     public:
         // =========================================================================
@@ -24,15 +24,16 @@ class Syn : public Ship
         // =========================================================================
         Syn();
 
-        void setGatlingBarage(int value) {this->gatlingBarage = value;};
+        void setGatlingBarrage(int value) {this->gatlingBarrage = value;};
 
-        int getGatlingBarage() {return this->gatlingBarage;};
+        int getGatlingBarrage() const {return this->gatlingBarrage;};
+        void addGatlingStacks(int amount) {this->gatlingBarrage += amount;};
 
         // =========================================================================
         // 3. SHIP INTERFACE OVERRIDES
         // =========================================================================
-        void showShip() override;
         void onTurnStart() override;
+        void resetCombatStats() override;
         std::string getSpritePath() const override;
 
 };

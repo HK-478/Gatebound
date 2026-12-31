@@ -1,5 +1,8 @@
 #include <QApplication>
 #include <QCoreApplication>
+#include <QDir>
+#include <QFile>
+#include "core/config/GameConfig.h"
 #include "ui/mainwindow.h"
 
 int main(int argc, char* argv[])
@@ -10,6 +13,14 @@ int main(int argc, char* argv[])
     QCoreApplication::setOrganizationName("Gatebound");
     QCoreApplication::setApplicationName("Gatebound");
     QCoreApplication::setApplicationVersion("0.9");
+
+    // Load central balance config BEFORE building UI (external config.ini next to .exe overrides resource)
+    const QString externalConfigPath = QDir(QCoreApplication::applicationDirPath()).filePath("config.ini");
+    QFile configFile(QFile::exists(externalConfigPath) ? externalConfigPath : QString(":/data/config.ini"));
+    if (configFile.open(QIODevice::ReadOnly | QIODevice::Text))
+    {
+        GameConfig::loadFromIni(configFile.readAll().toStdString());
+    }
 
     // Global 8-bit retro-sci-fi styling for buttons, inputs, tooltips, and dialogs
     app.setStyleSheet(

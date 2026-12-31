@@ -28,6 +28,11 @@ class Deck
         inline static std::vector<Card> deck;
         inline static std::vector<Card> hand;
         inline static std::vector<Card> discard;
+        inline static std::vector<Card> exhaust;
+        inline static std::vector<Card> masterDeck;
+
+        static auto begin() { return deck.begin(); }
+        static auto end() { return deck.end(); }
 
         // =========================================================================
         // 3. DECK OPERATIONS
@@ -40,12 +45,12 @@ class Deck
         static void discardHand();
         static Card playCard(int handIndex);
         static Card showCard();
+        static void resetForNewBattle();
 
         // =========================================================================
         // 4. DATA LOADING (Pure C++ CSV Parser)
         // =========================================================================
         static bool loadFromCsv(const std::string& csvContent, const std::string& shipSet);
 };
-
 
 #endif //GATEBOUND_DECK_H

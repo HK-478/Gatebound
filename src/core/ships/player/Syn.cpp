@@ -3,28 +3,37 @@
 //
 
 #include "Syn.h"
+#include "core/config/GameConfig.h"
 #include "core/ships/Ship.h"
 #include <string>
 
 // =========================================================================
-// 1. CONSTRUCTOR (Default ATF Syn Stats)
+// 1. CONSTRUCTOR (Loads ATF Syn Stats from assets/data/config.ini)
 // =========================================================================
-Syn::Syn() : Ship("Syn", 100, 10)
+Syn::Syn()
+    : Ship(GameConfig::syn().name,
+           GameConfig::syn().hull,
+           GameConfig::syn().energy,
+           GameConfig::syn().evasion)
 {
-    setGatlingBarage(10);
+    setGatlingBarrage(GameConfig::syn().specialValue);
 }
 
 // =========================================================================
-// 2. TURN LIFECYCLE & DISPLAY HOOKS
+// 2. TURN LIFECYCLE & COMBAT RESET
 // =========================================================================
-void Syn::showShip()
-{
-
-}
-
 void Syn::onTurnStart()
 {
+    setEnergy(GameConfig::syn().energy);
+    setShield(0);
+    setEvasion(getBaseEvasion());
+}
 
+void Syn::resetCombatStats()
+{
+    setEvasion(getBaseEvasion());
+    setShield(0);
+    setGatlingBarrage(GameConfig::syn().specialValue);
 }
 
 // =========================================================================
@@ -32,5 +41,5 @@ void Syn::onTurnStart()
 // =========================================================================
 std::string Syn::getSpritePath() const
 {
-    return "syn.png";
+    return GameConfig::syn().sprite;
 }

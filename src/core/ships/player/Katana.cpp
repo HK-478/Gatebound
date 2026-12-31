@@ -3,28 +3,37 @@
 //
 
 #include "Katana.h"
+#include "core/config/GameConfig.h"
 #include "core/ships/Ship.h"
 #include <string>
 
 // =========================================================================
-// 1. CONSTRUCTOR (Default Terran Katana Stats)
+// 1. CONSTRUCTOR (Loads Terran Katana Stats from assets/data/config.ini)
 // =========================================================================
-Katana::Katana() : Ship("Katana", 75, 20)
+Katana::Katana()
+    : Ship(GameConfig::katana().name,
+           GameConfig::katana().hull,
+           GameConfig::katana().energy,
+           GameConfig::katana().evasion)
 {
-    setPoinDefence(10);
+    setPointDefence(GameConfig::katana().specialValue);
 }
 
 // =========================================================================
-// 2. TURN LIFECYCLE & DISPLAY HOOKS
+// 2. TURN LIFECYCLE & COMBAT RESET
 // =========================================================================
-void Katana::showShip()
-{
-
-}
-
 void Katana::onTurnStart()
 {
+    setEnergy(GameConfig::katana().energy);
+    setShield(0);
+    setEvasion(getBaseEvasion());
+}
 
+void Katana::resetCombatStats()
+{
+    setEvasion(getBaseEvasion());
+    setShield(0);
+    setPointDefence(GameConfig::katana().specialValue);
 }
 
 // =========================================================================
@@ -32,5 +41,5 @@ void Katana::onTurnStart()
 // =========================================================================
 std::string Katana::getSpritePath() const
 {
-    return "katana.png";
+    return GameConfig::katana().sprite;
 }
